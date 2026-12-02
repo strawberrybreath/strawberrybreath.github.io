@@ -1,10 +1,10 @@
-/* Strawberry Breath footer metrics + CounterAPI integration */
+/* Strawberry Breath footer metrics + CountAPI integration */
 (() => {
   const START_DATE = new Date("2026-08-18T00:00:00+08:00");
-  // One shared counter for the whole site; every page view increments this same key.
-  // CounterAPI is public and does not require an account, API key, or login.
+  // Shared public counter seeded with the site's historical baseline (1,000).
+  // Each page load increments the same key by exactly one.
   const COUNTER_API_URL =
-    "https://counterapi.com/api/strawberrybreath.github.io/view/total-visits?startNumber=1000";
+    "https://countapi.mileshilliard.com/api/v1/hit/strawberrybreath_github_io_total_visits_2026";
 
   const render = () => {
     const footer = document.querySelector(".site-footer .footer-glass-card");
@@ -30,14 +30,14 @@
       credentials: "omit"
     })
       .then(response => {
-        if (!response.ok) throw new Error("CounterAPI request failed: " + response.status);
+        if (!response.ok) throw new Error("CountAPI request failed: " + response.status);
         return response.json();
       })
       .then(data => {
         if (data && data.value !== undefined && data.value !== null) {
           count.textContent = Number(data.value).toLocaleString("zh-CN");
         } else {
-          throw new Error("CounterAPI response has no value");
+          throw new Error("CountAPI response has no value");
         }
       })
       .catch(() => {
