@@ -4,7 +4,7 @@
   // One shared counter for the whole site; every page view increments this same key.
   // CounterAPI is public and does not require an account, API key, or login.
   const COUNTER_API_URL =
-    "https://counterapi.com/api/strawberrybreath.github.io/view/total-visits";
+    "https://counterapi.com/api/strawberrybreath.github.io/view/total-visits?startNumber=1000";
 
   const render = () => {
     const footer = document.querySelector(".site-footer .footer-glass-card");
