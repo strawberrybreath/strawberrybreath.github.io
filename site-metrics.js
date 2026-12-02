@@ -1,17 +1,10 @@
-/* Strawberry Breath footer metrics + GoatCounter integration */
+/* Strawberry Breath footer metrics + CounterAPI integration */
 (() => {
   const START_DATE = new Date("2026-08-18T00:00:00+08:00");
-  const GOATCOUNTER_URL = "https://strawberrybreath.goatcounter.com";
-  const GOATCOUNTER_COUNT_URL = GOATCOUNTER_URL + "/counter/TOTAL.json";
-
-  // Load GoatCounter once on every page that includes this shared file.
-  if (!document.querySelector('script[data-goatcounter="https://strawberrybreath.goatcounter.com/count"]')) {
-    const tracker = document.createElement("script");
-    tracker.async = true;
-    tracker.src = "https://gc.zgo.at/count.js";
-    tracker.dataset.goatcounter = GOATCOUNTER_URL + "/count";
-    document.head.appendChild(tracker);
-  }
+  // One shared counter for the whole site; every page view increments this same key.
+  // CounterAPI is public and does not require an account, API key, or login.
+  const COUNTER_API_URL =
+    "https://counterapi.com/api/strawberrybreath.github.io/view/total-visits";
 
   const render = () => {
     const footer = document.querySelector(".site-footer .footer-glass-card");
@@ -30,21 +23,21 @@
     footer.insertBefore(metrics, footer.firstChild);
 
     const count = metrics.querySelector("[data-site-count]");
-    fetch(GOATCOUNTER_COUNT_URL, {
+    fetch(COUNTER_API_URL, {
       method: "GET",
       mode: "cors",
       cache: "no-store",
       credentials: "omit"
     })
       .then(response => {
-        if (!response.ok) throw new Error("GoatCounter counter request failed: " + response.status);
+        if (!response.ok) throw new Error("CounterAPI request failed: " + response.status);
         return response.json();
       })
       .then(data => {
-        if (data && data.count !== undefined && data.count !== null) {
-          count.textContent = String(data.count);
+        if (data && data.value !== undefined && data.value !== null) {
+          count.textContent = Number(data.value).toLocaleString("zh-CN");
         } else {
-          throw new Error("GoatCounter response has no count");
+          throw new Error("CounterAPI response has no value");
         }
       })
       .catch(() => {
