@@ -6,8 +6,8 @@ const articles = [
     "date": "2026-12-02",
     "dateLabel": "2026年12月2日",
     "description": "从对衰老与孤独的恐惧、对生活失去掌控的焦虑，到熟人社会的评价压力，重新理解父母催婚催生背后的代际焦虑转移，以及婚姻与生育如何被误认为人生进步的证明。",
-    "image": "https://images.pexels.com/photos/8054780/pexels-photo-8054780.jpeg?cs=srgb&dl=pexels-annushka-ahuja-8054780.jpg&fm=jpg",
-    "imageAlt": "亚洲母女在餐桌旁共进午餐，摄影：Annushka Ahuja / Pexels",
+    "image": "https://www.calgaryundergroundfilm.org/content/images/Xu_Min_having_lunch_with_her_pare.2e16d0ba.fill-1180x700.jpg",
+    "imageAlt": "纪录片《Leftover Women》中，徐敏与父母共进午餐的场景",
     "theme": "issue15",
     "tags": ["社会观察","亲密关系"],
     "related": ["article-14.html", "article-09.html"]
