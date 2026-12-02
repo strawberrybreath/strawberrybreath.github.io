@@ -1,6 +1,18 @@
 /* Article catalogue: one source of truth for home cards, archive filters and search. */
 const articles = [
   {
+    "title": "婚姻与生育，为什么成了父母的执念？",
+    "href": "article-15.html",
+    "date": "2026-12-02",
+    "dateLabel": "2026年12月2日",
+    "description": "从对衰老与孤独的恐惧、对生活失去掌控的焦虑，到熟人社会的评价压力，重新理解父母催婚催生背后的代际焦虑转移，以及婚姻与生育如何被误认为人生进步的证明。",
+    "image": "https://www.calgaryundergroundfilm.org/content/images/Xu_Min_having_lunch_with_her_pare.2e16d0ba.fill-1180x700.jpg",
+    "imageAlt": "纪录片《Leftover Women》中，一位年轻女性与父母围坐餐桌旁，摄影剧照来源：Calgary Underground Film Festival",
+    "theme": "issue15",
+    "tags": ["社会观察","亲密关系"],
+    "related": ["article-14.html", "article-09.html"]
+  },
+  {
     "title": "你以为的价值，可能只是别人设下的标准",
     "href": "article-14.html",
     "date": "2026-11-22",
