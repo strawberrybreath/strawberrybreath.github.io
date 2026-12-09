@@ -1,6 +1,19 @@
 /* Article catalogue: one source of truth for home cards, archive filters and search. */
 const articles = [
   {
+    "title": "人这一生要回答的四个问题",
+    "href": "article-16.html",
+    "date": "2026-12-09",
+    "dateLabel": "2026年12月9日",
+    "description": "从认识自己、理解竞争与社会，到自由、责任和生命意义。用猫咪社区的生活场景，读懂16种影响我们理解世界的思想。",
+    "image": "assets/article-16-cover.svg",
+    "imageAlt": "由池塘、猫咪、人物侧影、天平、书籍、城市、劳动、山路与星空组成的思想拼贴画",
+    "theme": "issue16",
+    "tags": ["社会观察","自我成长"],
+    "related": ["article-15.html", "article-14.html", "article-07.html"]
+  },
+
+  {
     "title": "婚姻与生育，为什么成了父母的执念？",
     "href": "article-15.html",
     "date": "2026-12-02",
