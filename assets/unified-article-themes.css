@@ -350,3 +350,41 @@ html.site-night body.article-page.article15-page .article15-cover figcaption a{
   .article15-page .article-pagination{margin:36px 20px 24px;grid-template-columns:1fr}
   .article15-page .article-pagination strong{font-size:13px}
 }
+
+
+/* Issue 16 · Quiet mauve: questions of self, society, freedom and meaning. */
+:root{
+  --issue16-accent:#81738A;
+  --issue16-strong:#51485F;
+  --issue16-wash:#EEEAF1;
+  --issue16-deep:#DDD4E5;
+  --issue16-line:rgba(129,115,138,.28);
+}
+body.article-page.article16-page{
+  --article-accent:var(--issue16-accent);
+  --article-accent-strong:var(--issue16-strong);
+  --article-wash:var(--issue16-wash);
+  --article-wash-deep:var(--issue16-deep);
+  --article-line:var(--issue16-line);
+}
+body.home-page .article-list-item[data-article-theme="issue16"],
+body.archive-page .article-list-item[data-article-theme="issue16"]{
+  --card-theme-bg:var(--issue16-wash);
+  --card-theme-border:var(--issue16-line);
+}
+html.site-night body.article-page.article16-page .article-hero,
+html.site-night body.article-page.article16-page .article16-ending,
+html.site-night body.article-page.article16-page .article16-sources,
+html.site-night body.article-page.article16-page .article-pagination>a,
+html.site-night body.article-page.article16-page .article-pagination-next{
+  background:#252827!important;background-image:none!important;border-color:#383D3B!important;
+  color:#FFFFFF!important;box-shadow:none!important;
+}
+html.site-night body.article-page.article16-page .article-hero *,
+html.site-night body.article-page.article16-page .article16-ending *,
+html.site-night body.article-page.article16-page .article16-sources *,
+html.site-night body.article-page.article16-page .article-pagination *,
+html.site-night body.article-page.article16-page .article16-cover figcaption,
+html.site-night body.article-page.article16-page .article16-cover figcaption a{
+  color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;
+}
