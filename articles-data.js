@@ -1,7 +1,7 @@
 /* Article catalogue: one source of truth for home cards, archive filters and search. */
 const articles = [
   {
-    "title": "人这一生要回答的四个问题",
+    "title": "那些「主义」，究竟在回答人生的什么问题？",
     "href": "article-16.html",
     "date": "2026-12-09",
     "dateLabel": "2026年12月9日",
