@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="t d">
+<title id="t">思想拼贴：人这一生要回答的四个问题</title><desc id="d">由池塘、猫咪、人物侧影、天平、书籍、城市、劳动、山路与星空组成的复古拼贴画。</desc>
+<defs>
+ <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#f4eee3"/><stop offset="1" stop-color="#e8dfd1"/></linearGradient>
+ <linearGradient id="pond" x2="0" y2="1"><stop stop-color="#78908a"/><stop offset="1" stop-color="#344c4b"/></linearGradient>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .08"/></feComponentTransfer><feBlend in="SourceGraphic" mode="multiply"/></filter>
+ <clipPath id="frame"><rect width="1200" height="800"/></clipPath>
+</defs>
+<g clip-path="url(#frame)">
+<rect width="1200" height="800" fill="url(#paper)"/>
+<!-- 1 pond and cat -->
+<g transform="translate(0 0)"><rect width="300" height="200" fill="#74877d"/><path d="M0 104 Q55 80 110 107 T220 104 T330 105 V200 H0Z" fill="url(#pond)"/><path d="M0 133 Q60 119 120 137 T240 134 T360 135 M0 162 Q60 148 120 166 T240 163" fill="none" stroke="#d9d1b7" stroke-width="3" opacity=".55"/><path d="M95 110 l-12 -24 25 13 25 -13 -8 27 15 18 -31 1 -18 18 -4 -27Z" fill="#efe6d5"/><circle cx="103" cy="116" r="3" fill="#403d36"/><path d="M132 141 Q166 119 180 148" fill="none" stroke="#efe6d5" stroke-width="6" stroke-linecap="round"/></g>
+<!-- 2 profiles -->
+<g transform="translate(300 0)"><rect width="300" height="200" fill="#a45f50"/><path d="M0 0 H300 V200 H0Z" fill="#a45f50"/><path d="M55 30 Q120 12 130 63 Q145 89 115 111 L138 141 Q100 165 66 143 Q95 121 87 102 Q52 81 55 30Z" fill="#e7d7c3"/><path d="M142 24 Q216 3 226 62 Q240 86 211 110 L239 148 Q196 172 158 143 Q190 120 181 100 Q143 77 142 24Z" fill="#4c4544"/><path d="M0 177 Q140 153 300 184" stroke="#d5b69b" stroke-width="7" fill="none"/></g>
+<!-- 3 layered views -->
+<g transform="translate(600 0)"><rect width="300" height="200" fill="#d4c6b2"/><path d="M0 0 H300 V200 H0Z" fill="#d4c6b2"/><path d="M28 0 Q92 38 65 93 T96 200" fill="none" stroke="#5b6b68" stroke-width="25"/><path d="M112 0 Q175 45 146 94 T176 200" fill="none" stroke="#a66d5b" stroke-width="25"/><path d="M205 0 Q270 44 238 100 T270 200" fill="none" stroke="#77728a" stroke-width="25"/><circle cx="150" cy="98" r="34" fill="#efe8dc" opacity=".75"/></g>
+<!-- 4 raised fist -->
+<g transform="translate(900 0)"><rect width="300" height="200" fill="#b95d50"/><circle cx="226" cy="60" r="90" fill="#d8a18b" opacity=".65"/><path d="M102 200 L124 123 L111 94 Q108 80 121 76 Q133 73 138 88 L147 110 L149 52 Q150 34 164 34 Q179 34 179 53 L179 101 L187 35 Q190 18 205 21 Q220 24 216 43 L210 105 L222 54 Q228 38 241 45 Q253 51 245 69 L235 121 Q220 163 198 200Z" fill="#f0d9c4"/><path d="M0 178 Q65 150 124 177" stroke="#6d3e3b" stroke-width="6" fill="none"/></g>
+<!-- 5 staircase -->
+<g transform="translate(0 200)"><rect width="300" height="200" fill="#525c55"/><path d="M30 200 V164 H75 V133 H120 V102 H165 V71 H210 V40 H260" fill="none" stroke="#e6d7bd" stroke-width="15"/><rect x="40" y="20" width="55" height="70" fill="#d4a77c"/><path d="M0 190 L300 190" stroke="#b1a18a" stroke-width="4"/></g>
+<!-- 6 scales -->
+<g transform="translate(300 200)"><rect width="300" height="200" fill="#c6b69d"/><path d="M150 32 V164 M105 164 H195 M86 54 H214" stroke="#51463c" stroke-width="7" stroke-linecap="round"/><path d="M86 54 L54 122 H118Z M214 54 L182 122 H246Z" fill="none" stroke="#51463c" stroke-width="5"/><path d="M54 122 Q86 145 118 122 M182 122 Q214 145 246 122" fill="none" stroke="#51463c" stroke-width="5"/><circle cx="150" cy="28" r="10" fill="#a75c4c"/></g>
+<!-- 7 shopping -->
+<g transform="translate(600 200)"><rect width="300" height="200" fill="#e0c7a8"/><path d="M48 65 H250 L224 155 H78Z" fill="none" stroke="#745b49" stroke-width="9"/><path d="M72 65 L57 28 H30" fill="none" stroke="#745b49" stroke-width="8"/><circle cx="100" cy="173" r="12" fill="#55483e"/><circle cx="209" cy="173" r="12" fill="#55483e"/><path d="M112 62 Q130 26 149 62 Q166 22 183 62" fill="none" stroke="#9c5c4c" stroke-width="10"/><circle cx="150" cy="49" r="22" fill="#b85e4e"/></g>
+<!-- 8 books and resting cat -->
+<g transform="translate(900 200)"><rect width="300" height="200" fill="#6f7466"/><rect x="40" y="115" width="195" height="20" fill="#d9c7aa"/><rect x="52" y="88" width="170" height="24" fill="#a75f50"/><rect x="68" y="60" width="142" height="24" fill="#d8b38e"/><path d="M82 54 Q96 25 119 46 Q145 23 162 48 Q186 50 187 70 Q176 90 139 85 Q91 88 82 54Z" fill="#e9dfcf"/><path d="M94 43 L91 25 L110 39 M158 39 L178 24 L174 49" fill="#e9dfcf"/><circle cx="117" cy="56" r="3" fill="#3d3934"/><circle cx="153" cy="56" r="3" fill="#3d3934"/></g>
+<!-- 9 city -->
+<g transform="translate(0 400)"><rect width="300" height="200" fill="#87908a"/><path d="M0 200 V90 H45 V130 H82 V50 H120 V110 H156 V73 H196 V125 H236 V37 H280 V200Z" fill="#495b59"/><path d="M20 115 H31 M92 77 H105 M171 98 H184 M250 65 H264" stroke="#e5d3b6" stroke-width="7"/><path d="M0 175 Q80 145 150 175 T300 175" stroke="#d6b18d" stroke-width="5" fill="none"/></g>
+<!-- 10 community table -->
+<g transform="translate(300 400)"><rect width="300" height="200" fill="#c8b79e"/><circle cx="149" cy="92" r="66" fill="#e5d8c4"/><path d="M48 147 H254 M82 147 L68 194 M221 147 L238 194" stroke="#635449" stroke-width="8"/><circle cx="82" cy="70" r="18" fill="#9c5b4c"/><circle cx="212" cy="70" r="18" fill="#657b6b"/><circle cx="148" cy="44" r="18" fill="#5a5a61"/><path d="M64 94 Q80 112 101 98 M194 95 Q212 113 230 98 M130 69 Q148 85 166 69" fill="none" stroke="#f3e9d9" stroke-width="6"/></g>
+<!-- 11 factory and labor -->
+<g transform="translate(600 400)"><rect width="300" height="200" fill="#a55a4d"/><path d="M0 200 V110 L62 73 V112 L126 73 V111 L191 72 V200Z" fill="#574d48"/><rect x="220" y="28" width="28" height="172" fill="#6b5149"/><path d="M225 22 Q190 -6 221 -30 M252 19 Q281 -4 254 -28" stroke="#e3c9ae" stroke-width="14" fill="none" opacity=".75"/><path d="M28 150 H52 M88 150 H112 M148 150 H172" stroke="#d6b48f" stroke-width="9"/></g>
+<!-- 12 solitary mountain -->
+<g transform="translate(900 400)"><rect width="300" height="200" fill="#a9a99a"/><path d="M0 200 L88 75 L135 130 L195 38 L300 200Z" fill="#59635c"/><path d="M195 38 L216 82 L195 70 L176 89Z" fill="#e6ddd0"/><circle cx="145" cy="117" r="8" fill="#3e3b38"/><path d="M145 126 L145 155 M145 137 L130 147 M145 138 L159 148" stroke="#3e3b38" stroke-width="6"/></g>
+<!-- 13 galaxy -->
+<g transform="translate(0 600)"><rect width="300" height="200" fill="#343b48"/><ellipse cx="145" cy="102" rx="112" ry="37" transform="rotate(-27 145 102)" fill="none" stroke="#d3a17f" stroke-width="18" opacity=".75"/><ellipse cx="145" cy="102" rx="65" ry="21" transform="rotate(-27 145 102)" fill="none" stroke="#e7d8bd" stroke-width="10"/><circle cx="146" cy="102" r="16" fill="#f1dfc1"/><g fill="#f2e5ce"><circle cx="40" cy="32" r="3"/><circle cx="240" cy="44" r="3"/><circle cx="266" cy="154" r="2"/><circle cx="61" cy="166" r="2"/></g></g>
+<!-- 14 cracked mirror -->
+<g transform="translate(300 600)"><rect width="300" height="200" fill="#6f7180"/><circle cx="148" cy="100" r="76" fill="#d7d0c3"/><path d="M148 24 L133 85 L170 104 L140 130 L153 176 M133 85 L80 62 M170 104 L224 73 M140 130 L90 155" fill="none" stroke="#696b73" stroke-width="5"/><circle cx="148" cy="100" r="14" fill="#a15f54"/></g>
+<!-- 15 seedling -->
+<g transform="translate(600 600)"><rect width="300" height="200" fill="#c6b99e"/><circle cx="150" cy="104" r="78" fill="#dfe0cf"/><path d="M150 162 V73 M150 105 Q93 59 84 93 Q101 132 150 105 M150 87 Q194 37 222 66 Q214 105 150 87" fill="#72866b" stroke="#53694f" stroke-width="5"/><path d="M78 162 Q150 137 222 162" stroke="#8e624e" stroke-width="9" fill="none"/></g>
+<!-- 16 warm room -->
+<g transform="translate(900 600)"><rect width="300" height="200" fill="#d9c4a8"/><rect x="35" y="20" width="100" height="115" fill="#6c7770"/><path d="M85 20 V135 M35 78 H135" stroke="#e7d9c6" stroke-width="5"/><path d="M188 45 L235 45 L257 112 H166Z" fill="#a85f4f"/><path d="M210 45 V17 M188 17 H233" stroke="#5a5148" stroke-width="7"/><circle cx="212" cy="110" r="34" fill="#edc58f" opacity=".55"/><rect x="55" y="154" width="190" height="16" fill="#64584e"/></g>
+<rect width="1200" height="800" fill="none" stroke="#f4eee3" stroke-width="12"/>
+<rect width="1200" height="800" filter="url(#grain)" opacity=".25"/>
+</g></svg>
