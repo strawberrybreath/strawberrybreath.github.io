@@ -6,8 +6,8 @@ const articles = [
     "date": "2026-12-14",
     "dateLabel": "2026年12月14日",
     "description": "从一句获得大量赞同的评论出发，追问男性为何能把成为父亲当作理所当然，却常常把女性的怀孕、生育与照料视为默认前提。",
-    "image": "https://images.pexels.com/photos/3886927/pexels-photo-3886927.jpeg?auto=compress&cs=tinysrgb&w=1400",
-    "imageAlt": "一位女性站在窗前，身影被室内阴影与自然光勾勒，摄影：Jessica Nunes / Pexels",
+    "image": "https://www.parismuseescollections.paris.fr/sites/default/files/styles/pm_diaporama_zoom/public/atoms/images/CAR/aze_carg002318_rec_001.jpg?itok=_ifACPJT",
+    "imageAlt": "奥诺雷·杜米埃《Plaisirs de la paternité》第18幅，1846—1849年石版画，巴黎卡纳瓦莱博物馆藏（CC0）",
     "theme": "issue17",
     "tags": ["女性主义","社会观察","亲密关系"],
     "related": ["article-16.html", "article-14.html"]
