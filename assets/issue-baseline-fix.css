@@ -1,0 +1,35 @@
+/* Desktop issue-number baseline correction: keep 第 + number + 期 on one visual line. */
+@media (min-width: 761px) {
+  body.home-page .article-list-copy .article-issue,
+  body.archive-page .article-list-copy .article-issue {
+    display: inline-flex !important;
+    align-items: baseline !important;
+    vertical-align: baseline !important;
+    line-height: 1.6 !important;
+  }
+
+  body.home-page .article-list-copy .article-issue-number,
+  body.archive-page .article-list-copy .article-issue-number {
+    display: inline-block !important;
+    position: relative !important;
+    top: .07em !important;
+    font-family: var(--body) !important;
+    font-size: 1.25em !important;
+    font-style: normal !important;
+    font-weight: 500 !important;
+    line-height: 1.6 !important;
+    letter-spacing: 0 !important;
+    font-variant-numeric: lining-nums !important;
+    vertical-align: baseline !important;
+  }
+
+  body.home-page .article-list-copy .article-issue-prefix,
+  body.home-page .article-list-copy .article-issue-suffix,
+  body.archive-page .article-list-copy .article-issue-prefix,
+  body.archive-page .article-list-copy .article-issue-suffix {
+    display: inline !important;
+    font-size: 1em !important;
+    line-height: 1.6 !important;
+    vertical-align: baseline !important;
+  }
+}
