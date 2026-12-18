@@ -5,9 +5,9 @@ const articles = [
     "href": "article-18.html",
     "date": "2026-12-18",
     "dateLabel": "2026年12月18日",
-    "description": "从1971年两个女孩对职业性别偏见的追问，到今天女性在政治、司法、科学、商业、文学、体育与航天领域的成就。用人物与数据，看见女性走过的路和仍在打开的未来。",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hong_Wang2_c.Simons_Foundation.jpg",
-    "imageAlt": "中国数学家王虹肖像，2026年菲尔兹奖得主",
+    "description": "从1971年两个女孩的提问，到女性在政治、科学、司法、经济、文学、艺术、体育与航天领域的进展。通过人物与数据，观察女性走过的路与仍未消失的差距。",
+    "image": "https://www2.xinhuanet.com/20260724/150c6a810ece4c66976b6f6e7211379f/v630PKNldCLWKOx9.jpeg",
+    "imageAlt": "新华社记者李睿摄，2026年菲尔兹奖得主王虹肖像",
     "theme": "issue18",
     "tags": ["女性主义","社会观察"],
     "related": ["article-17.html", "article-14.html"]
