@@ -397,3 +397,36 @@ body.home-page .article-list-item[data-article-theme="issue17"],body.archive-pag
 html.site-night body.article-page.article17-page .article-hero,html.site-night body.article-page.article17-page .article17-ending,html.site-night body.article-page.article17-page .article17-sources,html.site-night body.article-page.article17-page .article-pagination>a,html.site-night body.article-page.article17-page .article-pagination-next{background:#252827!important;background-image:none!important;border-color:#383D3B!important;color:#FFFFFF!important;box-shadow:none!important;}
 html.site-night body.article-page.article17-page .article-hero *,html.site-night body.article-page.article17-page .article17-ending *,html.site-night body.article-page.article17-page .article17-sources *,html.site-night body.article-page.article17-page .article-pagination *,html.site-night body.article-page.article17-page .article17-cover figcaption,html.site-night body.article-page.article17-page .article17-cover figcaption a{color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;}
 @media(max-width:760px){body.article-page.article17-page .article17-ending{width:calc(100% - 28px);box-sizing:border-box;margin:48px auto 20px;padding:32px 22px;}.article17-page .article-pagination{margin:36px 20px 24px;grid-template-columns:1fr;}.article17-page .article-pagination strong{font-size:13px;}}
+
+
+/* Issue 18 · Berry and bright spectrum: women's expanding possibilities. */
+:root{
+  --issue18-accent:#A85A70;
+  --issue18-strong:#713B50;
+  --issue18-wash:#F4E8EA;
+  --issue18-deep:#E8D3D9;
+  --issue18-line:rgba(168,90,112,.28);
+}
+body.article-page.article18-page{
+  --article-accent:var(--issue18-accent);
+  --article-accent-strong:var(--issue18-strong);
+  --article-wash:var(--issue18-wash);
+  --article-wash-deep:var(--issue18-deep);
+  --article-line:var(--issue18-line);
+}
+body.home-page .article-list-item[data-article-theme="issue18"],
+body.archive-page .article-list-item[data-article-theme="issue18"]{
+  --card-theme-bg:var(--issue18-wash);
+  --card-theme-border:var(--issue18-line);
+}
+html.site-night body.article-page.article18-page .article18-ending,
+html.site-night body.article-page.article18-page .article18-sources,
+html.site-night body.article-page.article18-page .article-pagination>a,
+html.site-night body.article-page.article18-page .article-pagination-next{
+  background:#252827!important;background-image:none!important;border-color:#383D3B!important;color:#FFFFFF!important;box-shadow:none!important;
+}
+html.site-night body.article-page.article18-page .article18-ending *,
+html.site-night body.article-page.article18-page .article18-sources *,
+html.site-night body.article-page.article18-page .article-pagination *{
+  color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;
+}
