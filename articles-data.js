@@ -6,8 +6,8 @@ const articles = [
     "date": "2026-12-19",
     "dateLabel": "2026年12月19日",
     "description": "从「未婚未育」这个熟悉的词语出发，重新审视婚姻与生育如何成为女性被评价的标准，以及女性主义为何争取的不是特权，而是基本人权。",
-    "image": "https://womenshealth.gov/sites/default/files/heading-images/Stressandyourhealth.jpg",
-    "imageAlt": "一位女性在堆满餐具的厨房里疲惫地扶着额头，家人在身后活动，图片来源：美国妇女健康办公室",
+    "image": "https://media.bjnews.com.cn/image/2021/03/12/5034450206628849266.png",
+    "imageAlt": "中国母亲一边抱着年幼的孩子，一边准备餐食，呈现家庭照料与日常家务交织的场景；图片来源：新京报",
     "theme": "issue19",
     "tags": ["女性主义","社会观察"],
     "related": ["article-17.html", "article-15.html"]
