@@ -430,3 +430,11 @@ html.site-night body.article-page.article18-page .article18-sources *,
 html.site-night body.article-page.article18-page .article-pagination *{
   color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;
 }
+
+
+/* Issue 19 · Quiet blue-green: autonomy, language and human rights. */
+:root{--issue19-accent:#718A8D;--issue19-strong:#465E62;--issue19-wash:#EAF0EF;--issue19-deep:#D5E2E0;--issue19-line:rgba(113,138,141,.28);}
+body.article-page.article19-page{--article-accent:var(--issue19-accent);--article-accent-strong:var(--issue19-strong);--article-wash:var(--issue19-wash);--article-wash-deep:var(--issue19-deep);--article-line:var(--issue19-line);}
+body.home-page .article-list-item[data-article-theme="issue19"],body.archive-page .article-list-item[data-article-theme="issue19"]{--card-theme-bg:var(--issue19-wash);--card-theme-border:var(--issue19-line);}
+html.site-night body.article-page.article19-page .article-hero,html.site-night body.article-page.article19-page .article19-ending,html.site-night body.article-page.article19-page .article19-sources,html.site-night body.article-page.article19-page .article-pagination>a,html.site-night body.article-page.article19-page .article-pagination-next{background:#252827!important;background-image:none!important;border-color:#383D3B!important;color:#FFFFFF!important;box-shadow:none!important;}
+html.site-night body.article-page.article19-page .article-hero *,html.site-night body.article-page.article19-page .article19-ending *,html.site-night body.article-page.article19-page .article19-sources *,html.site-night body.article-page.article19-page .article-pagination *,html.site-night body.article-page.article19-page .article19-cover figcaption,html.site-night body.article-page.article19-page .article19-cover figcaption a{color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;}
