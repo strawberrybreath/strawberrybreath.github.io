@@ -2596,11 +2596,29 @@ html.site-night .wechat-modal-panel img { border-color: rgba(255, 255, 255, .14)
   color: var(--accent-strong);
 }
 .home-now-item {
-  padding: 3px 11px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1px 6px;
+  max-width: 100%;
+  padding: 3px 12px;
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--card) 72%, transparent);
-  white-space: nowrap;
+  white-space: normal;
+  text-align: left;
+}
+.home-now-item b {
+  font-family: var(--font-ui);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: var(--accent-strong);
+}
+.home-now-item em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--link-deep);
 }
 
 /* ending card becomes a colophon: facts row + like button inside + cats */
