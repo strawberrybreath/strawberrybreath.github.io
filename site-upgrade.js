@@ -164,7 +164,7 @@
       "<span>获取更新通知</span>" +
       "</button>";
 
-    if (isArchive) archiveList.insertAdjacentElement("beforebegin", entry);
+    if (isArchive) archiveList.insertAdjacentElement("afterend", entry);   // after the whole article list, before the footer
     else homeSlot.insertAdjacentElement("afterend", entry);
 
     const modal = document.createElement("div");
