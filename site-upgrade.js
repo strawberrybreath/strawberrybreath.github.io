@@ -318,6 +318,26 @@
   }
 
   /* ---------- 4b. cat gallery dots ---------- */
+  /* Long reads (12+ sections): a floating "目录" button on desktop/tablet that opens and jumps to the TOC */
+  function initLongReadToc() {
+    const toc = $(".reading-toc");
+    if (!toc || $$("li", toc).length < 12 || $(".longread-jump")) return;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "longread-jump";
+    button.setAttribute("aria-label", "打开本文目录");
+    button.textContent = "目录";
+    document.body.appendChild(button);
+    button.addEventListener("click", () => {
+      toc.open = true;
+      const top = toc.getBoundingClientRect().top + window.scrollY - 96;
+      window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? "auto" : "smooth" });
+    });
+    const onScroll = () => button.classList.toggle("is-visible", window.scrollY > 760);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
   function initGalleryDots() {
     const gallery = $(".about-cats-gallery");
     if (!gallery) return;
@@ -377,6 +397,7 @@
     initUpdateNotice();
     initCardBadges();
     initMobileReadingTools();
+    initLongReadToc();
     initGalleryDots();
   };
 
