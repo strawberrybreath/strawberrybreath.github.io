@@ -3050,7 +3050,15 @@ main > .update-notice { margin: 20px auto 22px; }
 
 /* reading progress is now a colour fill inside the header pill (the ring is retired) */
 .reading-ring { display: none; }
-body.article-page .site-header::before {
+.reading-fireworks {
+  position: fixed;
+  inset: 0;
+  z-index: 2200;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.site-header::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -3063,7 +3071,7 @@ body.article-page .site-header::before {
   transition: clip-path .16s linear;
   pointer-events: none;
 }
-html.site-night body.article-page .site-header::before {
+html.site-night .site-header::before {
   background: linear-gradient(90deg,
     color-mix(in srgb, var(--accent) 20%, transparent),
     color-mix(in srgb, var(--accent) 36%, transparent));
@@ -3083,5 +3091,5 @@ html.site-night body.article-page .site-header::before {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  body.article-page .site-header::before { transition: none; }
+  .site-header::before { transition: none; }
 }
