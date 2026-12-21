@@ -306,7 +306,12 @@
         document.body.classList.remove("sb-header-compact");
       }
       lastY = y;
-      fab.classList.toggle("is-visible", y > scrollable * 0.3);
+      // The floating tools belong to the reading part of the page: once the ending cards,
+      // pager or related-reading section reach the lower part of the screen, fade them out
+      // so they never sit on top of those cards on a phone.
+      const endZone = $(".article-pagination") || $("[data-related-reading]") || $(".related-reading");
+      const nearEnd = endZone && endZone.getBoundingClientRect().top < window.innerHeight - 60;
+      fab.classList.toggle("is-visible", y > scrollable * 0.3 && !nearEnd);
     };
     window.addEventListener("scroll", () => {
       if (ticking) return;
@@ -401,7 +406,72 @@
     if (!latest) return;
     const num = (latest.href.match(/article-(\d+)\.html/) || [])[1];
     const date = (latest.date || "").replace(/-/g, ".");
-    host.innerHTML = '最新更新：<a href="' + latest.href + '">第 ' + num + " 期 · " + latest.title + "</a> · " + date;
+    host.innerHTML =
+      '<span class="home-latest-label">最新更新 · ' + date + "</span>" +
+      '<a href="' + latest.href + '">第 ' + num + " 期 · " + latest.title + "</a>";
+  }
+
+  /* Tap any figure in an article to view it larger (pinch-zoom friendly, closes with × / tap / Esc) */
+  function initLightbox() {
+    if (!$(".article-page .essay-content")) return;
+    const images = $$(".essay-content figure img, .witch-hero-image img, .poem-hero-image img");
+    if (!images.length || $(".sb-lightbox")) return;
+    const box = document.createElement("div");
+    box.className = "sb-lightbox";
+    box.hidden = true;
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", "查看大图");
+    box.innerHTML =
+      '<button class="sb-lightbox-close" type="button" aria-label="关闭大图">×</button>' +
+      '<img class="sb-lightbox-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">' +
+      '<p class="sb-lightbox-cap"></p>';
+    document.body.appendChild(box);
+    const big = $(".sb-lightbox-img", box);
+    const cap = $(".sb-lightbox-cap", box);
+    const closeButton = $(".sb-lightbox-close", box);
+    let lastFocused = null;
+
+    const close = () => {
+      if (box.hidden) return;
+      box.hidden = true;
+      document.body.classList.remove("wechat-modal-open");
+      if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+    };
+    const open = (source) => {
+      lastFocused = source;
+      big.src = source.currentSrc || source.src;
+      big.alt = source.alt || "";
+      const figure = source.closest("figure");
+      const caption = figure ? $("figcaption", figure) : null;
+      cap.textContent = caption ? caption.textContent.trim() : "";
+      cap.hidden = !cap.textContent;
+      box.hidden = false;
+      document.body.classList.add("wechat-modal-open");
+      closeButton.focus();
+    };
+
+    images.forEach(image => {
+      image.classList.add("is-zoomable");
+      image.setAttribute("role", "button");
+      image.setAttribute("tabindex", "0");
+      image.setAttribute("aria-label", "查看大图：" + (image.alt || "文章图片"));
+      image.addEventListener("click", () => open(image));
+      image.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          open(image);
+        }
+      });
+    });
+    closeButton.addEventListener("click", close);
+    box.addEventListener("click", event => { if (event.target === box) close(); });
+    document.addEventListener("keydown", event => {
+      if (!box.hidden && event.key === "Escape") {
+        event.preventDefault();
+        close();
+      }
+    });
   }
 
   /* Colophon: add issue facts to the closing card, move the like button inside it,
@@ -444,6 +514,7 @@
     initCardBadges();
     initMobileReadingTools();
     initLongReadToc();
+    initLightbox();
     initGalleryDots();
   };
 
