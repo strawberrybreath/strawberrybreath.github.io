@@ -2967,9 +2967,19 @@ a:active, button:active, summary:active, [role="button"]:active,
 .article-list-item:active, .related-reading-card:active { transform: scale(.985); }
 .site-nav > a:active { transform: scale(.94); }
 
-/* update notice: button only, no caption underneath */
-.update-notice { padding: 12px 16px; gap: 0; }
+/* update notice: a single pill button, no outer frame and no caption underneath */
+.update-notice {
+  margin: 18px 0 20px;
+  padding: 0;
+  gap: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
 .update-notice-hint { display: none; }
+.home-articles .update-notice { margin: 26px 0 0; }
+main > .update-notice { margin: 20px auto 22px; }
 
 /* phone brand lockup keeps the same serif voice as home / archive / about */
 @media (max-width: 760px) {
