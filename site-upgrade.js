@@ -162,8 +162,7 @@
       '<button class="update-notice-trigger" type="button" aria-haspopup="dialog" aria-controls="update-notice-modal">' +
       BELL_SVG +
       "<span>获取更新通知</span>" +
-      "</button>" +
-      '<span class="update-notice-hint">关注公众号，新文章发布时会在微信收到推送</span>';
+      "</button>";
 
     if (isArchive) archiveList.insertAdjacentElement("beforebegin", entry);
     else homeSlot.insertAdjacentElement("afterend", entry);
@@ -298,13 +297,9 @@
       ticking = false;
       const y = window.scrollY;
       const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      if (y < 80) {
-        document.body.classList.remove("sb-header-compact");
-      } else if (y > lastY + 4 && y > 140) {
-        document.body.classList.add("sb-header-compact");
-      } else if (y < lastY - 4) {
-        document.body.classList.remove("sb-header-compact");
-      }
+      // On phones the reading ring lives in the header only at the top of the page:
+      // as soon as the reader scrolls down it stays hidden, no matter which way the page moves.
+      document.body.classList.toggle("sb-header-compact", y > 140);
       lastY = y;
       // The floating tools belong to the reading part of the page: once the ending cards,
       // pager or related-reading section reach the lower part of the screen, fade them out
@@ -506,6 +501,40 @@
     ending.appendChild(like);
   }
 
+  /* Every click answers: a soft accent ripple at the pointer (or at the element's centre
+     for keyboard activation). Suppressed when the visitor prefers reduced motion. */
+  function initClickEffects() {
+    if (reduceMotion) return;
+    const SELECTOR = 'a, button, summary, [role="button"], label, .article-list-item, .article-tag, .article-filter-chip, .contact-method, .article-pagination > a, .about-toc a, .related-reading-card, .article-filter-reset, .sb-lightbox, .is-zoomable';
+    let lastTime = 0;
+    const burst = (x, y) => {
+      const now = performance.now();
+      if (now - lastTime < 45) return;
+      lastTime = now;
+      const dot = document.createElement("span");
+      dot.className = "click-burst";
+      dot.style.left = x + "px";
+      dot.style.top = y + "px";
+      document.body.appendChild(dot);
+      const remove = () => dot.remove();
+      dot.addEventListener("animationend", remove, { once: true });
+      setTimeout(remove, 1000);
+    };
+    document.addEventListener("pointerdown", event => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      const target = event.target.closest ? event.target.closest(SELECTOR) : null;
+      if (!target) return;
+      burst(event.clientX, event.clientY);
+    }, { passive: true });
+    document.addEventListener("click", event => {
+      if (event.detail !== 0) return; // keyboard (Enter / Space) activation only
+      const target = event.target.closest ? event.target.closest(SELECTOR) : null;
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      burst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    });
+  }
+
   const start = () => {
     initArticleLike();
     initColophon();
@@ -516,6 +545,7 @@
     initLongReadToc();
     initLightbox();
     initGalleryDots();
+    initClickEffects();
   };
 
   /* Deferred scripts run at readyState "interactive", before DOMContentLoaded
