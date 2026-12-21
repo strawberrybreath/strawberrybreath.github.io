@@ -161,11 +161,17 @@
     entry.innerHTML =
       '<button class="update-notice-trigger" type="button" aria-haspopup="dialog" aria-controls="update-notice-modal">' +
       BELL_SVG +
-      "<span>获取更新通知</span>" +
+      "<span>订阅</span>" +
       "</button>";
 
-    if (isArchive) archiveList.insertAdjacentElement("afterend", entry);   // after the whole article list, before the footer
-    else homeSlot.insertAdjacentElement("afterend", entry);
+    if (isArchive) {
+      archiveList.insertAdjacentElement("afterend", entry);   // after the whole article list, before the footer
+    } else {
+      const heading = $(".home-section-heading");
+      const title = heading ? $("h2", heading) : null;
+      if (title) title.insertAdjacentElement("afterend", entry);   // right after the words “最新文章”
+      else homeSlot.insertAdjacentElement("afterend", entry);
+    }
 
     const modal = document.createElement("div");
     modal.className = "wechat-modal sb-update-modal";
@@ -175,11 +181,11 @@
     modal.setAttribute("aria-labelledby", "update-notice-title");
     modal.setAttribute("aria-hidden", "true");
     modal.innerHTML =
-      '<button class="wechat-modal-backdrop" type="button" data-update-close aria-label="关闭获取更新通知弹窗"></button>' +
+      '<button class="wechat-modal-backdrop" type="button" data-update-close aria-label="关闭订阅弹窗"></button>' +
       '<div class="wechat-modal-panel" role="document">' +
       '<button class="wechat-modal-close" type="button" data-update-close aria-label="关闭">×</button>' +
       '<p class="contact-eyebrow sb-update-eyebrow">UPDATE NOTICE</p>' +
-      '<h2 id="update-notice-title">获取更新通知</h2>' +
+      '<h2 id="update-notice-title">订阅更新</h2>' +
       '<p class="wechat-modal-name">微信公众号 · ' + WECHAT_NAME + "</p>" +
       '<img src="' + WECHAT_QR + '" alt="微信公众号「' + WECHAT_NAME + '」二维码" width="230" height="230" loading="lazy" decoding="async">' +
       '<p class="wechat-modal-note">新文章发布时，会通过公众号直接推到你微信里。<br>不常打扰，只在更新时出现。打开微信 → 扫一扫，或搜索「' + WECHAT_NAME + "」。</p>" +
