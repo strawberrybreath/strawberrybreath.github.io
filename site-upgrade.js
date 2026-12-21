@@ -1,6 +1,6 @@
 /* Strawberry Breath · 2026-12 site upgrade
    1. Article likes (CountAPI, one like per browser via localStorage)
-   2. WeChat official account follow card (article / home / about) + footer entry
+   2. "Get update notifications" entry + modal (under the home latest-3 list, above the archive list)
    3. Like badges on home + archive cards
    4. Mobile compact header, floating contents/back-to-top, cat gallery dots */
 (() => {
@@ -145,66 +145,80 @@
     });
   }
 
-  /* ---------- 2. WeChat follow card ---------- */
-  function createWechatCard(modifier) {
-    const card = document.createElement("section");
-    card.className = "wechat-follow" + (modifier ? " wechat-follow--" + modifier : "");
-    card.setAttribute("aria-label", "关注微信公众号");
-    card.innerHTML =
-      '<div class="wechat-follow-copy">' +
-      '<p class="wechat-follow-kicker">WECHAT · 微信公众号</p>' +
-      "<h2>在微信公众号继续读</h2>" +
-      "<p>网站所有文章都会同步更新到微信公众号「" + WECHAT_NAME + "」。打开微信，扫描右侧二维码，或在微信里搜索公众号名称即可关注。</p>" +
-      '<p class="wechat-follow-note">打开微信 → 扫一扫，或搜索「' + WECHAT_NAME + "」。</p>" +
-      "</div>" +
-      '<div class="wechat-follow-qr">' +
-      '<img src="' + WECHAT_QR + '" alt="微信公众号「' + WECHAT_NAME + '」二维码" width="132" height="132" loading="lazy" decoding="async">' +
-      "<span>" + WECHAT_NAME + "</span>" +
-      "</div>";
-    return card;
-  }
+  /* ---------- 2. "Get update notifications" entry + modal ---------- */
+  const BELL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 16v-5a6 6 0 0 0-4.5-5.8V4.5a1.5 1.5 0 0 0-3 0v.7A6 6 0 0 0 6 11v5l-1.6 1.6a.6.6 0 0 0 .4 1h14.4a.6.6 0 0 0 .4-1L18 16z"/><path d="M9.8 20.2a2.3 2.3 0 0 0 4.4 0"/></svg>';
 
-  function initWechatCard() {
-    const body = document.body;
-    if (body.classList.contains("article-page")) {
-      const related = $("[data-related-reading]");
-      if (related && !$(".wechat-follow")) {
-        related.insertAdjacentElement("beforebegin", createWechatCard(""));
-      }
-      return;
-    }
-    if (body.classList.contains("about-page")) {
-      const contact = $("#contact");
-      if (contact && !$(".wechat-follow")) {
-        contact.appendChild(createWechatCard("about"));
-      }
-      return;
-    }
-    if (body.classList.contains("home-page")) {
-      const homeArticles = $(".home-articles");
-      if (homeArticles && !$(".wechat-follow")) {
-        homeArticles.insertAdjacentElement("afterend", createWechatCard(""));
-      }
-    }
-  }
+  function initUpdateNotice() {
+    const homeSlot = $("[data-latest-articles]");
+    const archiveList = $(".archive-list");
+    const isHome = !!(homeSlot && homeSlot.closest(".home-articles"));
+    const isArchive = !!(archiveList && !document.body.classList.contains("article-page"));
+    if (!isHome && !isArchive) return;
+    if ($(".sb-update-modal")) return;
 
-  function initFooterWechat() {
-    const identity = $(".site-footer .footer-identity");
-    if (!identity || $(".footer-wechat")) return;
-    const details = document.createElement("details");
-    details.className = "footer-wechat";
-    details.innerHTML =
-      "<summary>微信公众号</summary>" +
-      '<div class="footer-wechat-panel">' +
-      '<img src="' + WECHAT_QR + '" alt="微信公众号「' + WECHAT_NAME + '」二维码" width="150" height="150" loading="lazy" decoding="async">' +
-      "<p><strong>" + WECHAT_NAME + "</strong>微信扫一扫，或搜索公众号名称关注。网站文章会同步更新。</p>" +
+    const entry = document.createElement("div");
+    entry.className = "update-notice" + (isArchive ? " update-notice--archive" : "");
+    entry.innerHTML =
+      '<button class="update-notice-trigger" type="button" aria-haspopup="dialog" aria-controls="update-notice-modal">' +
+      BELL_SVG +
+      "<span>获取更新通知</span>" +
+      "</button>" +
+      '<span class="update-notice-hint">关注公众号，新文章发布时会在微信收到推送</span>';
+
+    if (isArchive) archiveList.insertAdjacentElement("beforebegin", entry);
+    else homeSlot.insertAdjacentElement("afterend", entry);
+
+    const modal = document.createElement("div");
+    modal.className = "wechat-modal sb-update-modal";
+    modal.id = "update-notice-modal";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-labelledby", "update-notice-title");
+    modal.setAttribute("aria-hidden", "true");
+    modal.innerHTML =
+      '<button class="wechat-modal-backdrop" type="button" data-update-close aria-label="关闭获取更新通知弹窗"></button>' +
+      '<div class="wechat-modal-panel" role="document">' +
+      '<button class="wechat-modal-close" type="button" data-update-close aria-label="关闭">×</button>' +
+      '<p class="contact-eyebrow sb-update-eyebrow">UPDATE NOTICE</p>' +
+      '<h2 id="update-notice-title">获取更新通知</h2>' +
+      '<p class="wechat-modal-name">微信公众号 · ' + WECHAT_NAME + "</p>" +
+      '<img src="' + WECHAT_QR + '" alt="微信公众号「' + WECHAT_NAME + '」二维码" width="230" height="230" loading="lazy" decoding="async">' +
+      '<p class="wechat-modal-note">关注公众号后，新文章发布时会在微信里收到推送。<br>打开微信 → 扫一扫，或搜索「' + WECHAT_NAME + "」。</p>" +
       "</div>";
-    identity.appendChild(details);
-    document.addEventListener("click", event => {
-      if (details.open && !details.contains(event.target)) details.open = false;
-    });
+    document.body.appendChild(modal);
+
+    const trigger = $(".update-notice-trigger", entry);
+    const closeButton = $(".wechat-modal-close", modal);
+    let lastFocused = null;
+    const isOpen = () => modal.classList.contains("is-open");
+
+    const open = () => {
+      lastFocused = document.activeElement;
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("wechat-modal-open");
+      closeButton.focus();
+    };
+    const close = () => {
+      if (!isOpen()) return;
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("wechat-modal-open");
+      const target = lastFocused && lastFocused !== document.body && document.contains(lastFocused) ? lastFocused : trigger;
+      if (typeof target.focus === "function") target.focus();
+    };
+
+    trigger.addEventListener("click", open);
+    $$("[data-update-close]", modal).forEach(button => button.addEventListener("click", close));
     document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && details.open) details.open = false;
+      if (!isOpen()) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        close();
+      } else if (event.key === "Tab") {
+        event.preventDefault();
+        closeButton.focus();
+      }
     });
   }
 
@@ -360,8 +374,7 @@
 
   const start = () => {
     initArticleLike();
-    initWechatCard();
-    initFooterWechat();
+    initUpdateNotice();
     initCardBadges();
     initMobileReadingTools();
     initGalleryDots();
