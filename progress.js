@@ -39,6 +39,7 @@
     const end=Math.max(start+1,rect.bottom+window.scrollY-window.innerHeight);
     const raw=(window.scrollY-start)/(end-start);
     const progress=Math.max(0,Math.min(100,Math.round(raw*100)));
+    document.documentElement.style.setProperty('--reading-progress',progress+'%');
     if(ring){
       ring.style.setProperty('--read-progress',progress+'%');
       ring.setAttribute('aria-label','阅读进度 '+progress+'%');

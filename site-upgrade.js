@@ -165,7 +165,9 @@
       "</button>";
 
     if (isArchive) {
-      archiveList.insertAdjacentElement("afterend", entry);   // after the whole article list, before the footer
+      const archiveTitle = $(".archive-heading h1");
+      if (archiveTitle) archiveTitle.insertAdjacentElement("afterend", entry);   // right after the words “文章列表”
+      else archiveList.insertAdjacentElement("afterend", entry);
     } else {
       const heading = $(".home-section-heading");
       const title = heading ? $("h2", heading) : null;

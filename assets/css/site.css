@@ -3018,3 +3018,70 @@ main > .update-notice { margin: 20px auto 22px; }
   .home-section-heading .update-notice-trigger { min-height: 34px; padding: 0 12px; font-size: 12.5px; }
   .home-section-heading .update-notice-trigger svg { flex-basis: 14px; width: 14px; height: 14px; }
 }
+
+/* ==========================================================================
+   15 · Archive subscribe pill after “文章列表”; reading progress fills the header
+   ========================================================================== */
+.archive-heading h1 {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 14px 8px 0;
+}
+.archive-heading > .update-notice {
+  display: inline-flex;
+  vertical-align: middle;
+  width: auto;
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.archive-heading > .update-notice .update-notice-trigger {
+  min-height: 36px;
+  padding: 0 15px;
+  gap: 6px;
+  font-size: 13px;
+}
+.archive-heading > .update-notice .update-notice-trigger svg {
+  flex-basis: 15px;
+  width: 15px;
+  height: 15px;
+}
+
+/* reading progress is now a colour fill inside the header pill (the ring is retired) */
+.reading-ring { display: none; }
+body.article-page .site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--accent) 12%, transparent) 0%,
+    color-mix(in srgb, var(--accent) 27%, transparent) 100%);
+  clip-path: inset(0 calc(100% - var(--reading-progress, 0%)) 0 0 round 60px);
+  transition: clip-path .16s linear;
+  pointer-events: none;
+}
+html.site-night body.article-page .site-header::before {
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--accent) 20%, transparent),
+    color-mix(in srgb, var(--accent) 36%, transparent));
+}
+
+@media (max-width: 760px) {
+  .archive-heading h1 { margin-right: 10px; }
+  .archive-heading > .update-notice .update-notice-trigger {
+    min-height: 34px;
+    padding: 0 12px;
+    font-size: 12.5px;
+  }
+  .archive-heading > .update-notice .update-notice-trigger svg {
+    flex-basis: 14px;
+    width: 14px;
+    height: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.article-page .site-header::before { transition: none; }
+}
