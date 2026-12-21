@@ -183,7 +183,7 @@
       '<h2 id="update-notice-title">获取更新通知</h2>' +
       '<p class="wechat-modal-name">微信公众号 · ' + WECHAT_NAME + "</p>" +
       '<img src="' + WECHAT_QR + '" alt="微信公众号「' + WECHAT_NAME + '」二维码" width="230" height="230" loading="lazy" decoding="async">' +
-      '<p class="wechat-modal-note">关注公众号后，新文章发布时会在微信里收到推送。<br>打开微信 → 扫一扫，或搜索「' + WECHAT_NAME + "」。</p>" +
+      '<p class="wechat-modal-note">新文章发布时，会通过公众号直接推到你微信里。<br>不常打扰，只在更新时出现。打开微信 → 扫一扫，或搜索「' + WECHAT_NAME + "」。</p>" +
       "</div>";
     document.body.appendChild(modal);
 
@@ -392,8 +392,54 @@
     build();
   }
 
+  /* Homepage "编前语 · 此刻": fill the latest-issue line from the shared catalogue */
+  function initHomeEditor() {
+    const host = $("[data-home-latest]");
+    if (!host || typeof articles === "undefined" || !Array.isArray(articles)) return;
+    const ordered = [...articles].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    const latest = ordered[0];
+    if (!latest) return;
+    const num = (latest.href.match(/article-(\d+)\.html/) || [])[1];
+    const date = (latest.date || "").replace(/-/g, ".");
+    host.innerHTML = '最新更新：<a href="' + latest.href + '">第 ' + num + " 期 · " + latest.title + "</a> · " + date;
+  }
+
+  /* Colophon: add issue facts to the closing card, move the like button inside it,
+     and sign off with the two cats. */
+  const PAW_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="12" cy="15.6" rx="4.3" ry="3.4"/><circle cx="6" cy="11" r="1.9"/><circle cx="9.8" cy="7.4" r="2"/><circle cx="14.2" cy="7.4" r="2"/><circle cx="18" cy="11" r="1.9"/></svg>';
+
+  function initColophon() {
+    const like = $(".article-like");
+    if (!like) return;
+    if (!$(".cat-editor", like)) {
+      const cat = document.createElement("p");
+      cat.className = "cat-editor";
+      cat.innerHTML = PAW_SVG + "<span>本期由家里的两只猫踩过键盘后审核</span>";
+      like.appendChild(cat);
+    }
+    const ending = $("section[class$='-ending']:not(.lyric-ending)");
+    if (!ending || ending.contains(like)) return;
+    const meta = $(".article-publication-meta");
+    const stamp = meta ? $(".issue-stamp", meta) || $("span", meta) : null;
+    const issue = stamp ? stamp.textContent.replace(/^.*·\s*/, "").replace(/\s+/g, " ").trim() : "";
+    const words = ($("#reading-words")?.textContent || "").trim();
+    const minutes = ($("#reading-time")?.textContent || "").trim();
+    const timeEl = meta ? $("time", meta) : null;
+    const dt = timeEl ? (timeEl.getAttribute("datetime") || "").replace(/-/g, ".") : "";
+    const items = [["期号", issue], ["字数", words ? words + " 字" : ""], ["阅读", minutes ? "约 " + minutes + " 分钟" : ""], ["写于", dt]].filter(item => item[1]);
+    if (items.length) {
+      const row = document.createElement("p");
+      row.className = "colophon-meta";
+      row.innerHTML = items.map(item => "<span><b>" + item[0] + "</b><em>" + item[1] + "</em></span>").join("");
+      ending.appendChild(row);
+    }
+    ending.appendChild(like);
+  }
+
   const start = () => {
     initArticleLike();
+    initColophon();
+    initHomeEditor();
     initUpdateNotice();
     initCardBadges();
     initMobileReadingTools();

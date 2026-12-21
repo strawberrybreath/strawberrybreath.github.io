@@ -32,9 +32,11 @@ function pagerLink(item, label) {
   return link;
 }
 
+// At the first / latest issue the empty slot links to the archive instead of showing a dead card.
 function pagerPlaceholder(className, label, text) {
-  const box = document.createElement("div");
+  const box = document.createElement("a");
   box.className = className;
+  box.href = "articles.html";
   const eyebrow = document.createElement("span");
   eyebrow.textContent = label;
   const title = document.createElement("strong");
@@ -47,11 +49,12 @@ function buildPager(host, ordered, index) {
   if (document.querySelector(".article-pagination")) return;
   const older = ordered[index + 1];
   const newer = ordered[index - 1];
+  const all = "查看全部 " + ordered.length + " 期";
   const nav = document.createElement("section");
   nav.className = "article-pagination";
   nav.setAttribute("aria-label", "文章导航");
-  nav.appendChild(older ? pagerLink(older, "上一篇") : pagerPlaceholder("article-pagination-prev", "上一篇", "这是最早一期"));
-  nav.appendChild(newer ? pagerLink(newer, "下一篇") : pagerPlaceholder("article-pagination-next", "下一篇", "这是最新一期"));
+  nav.appendChild(older ? pagerLink(older, "上一篇") : pagerPlaceholder("article-pagination-prev", "往期文章", all));
+  nav.appendChild(newer ? pagerLink(newer, "下一篇") : pagerPlaceholder("article-pagination-next", "全部文章", all));
   host.insertAdjacentElement("beforebegin", nav);
 }
 
@@ -117,13 +120,20 @@ function renderRelated(host, ordered, article) {
     card.href = item.href;
     card.dataset.articleTheme = item.theme || "";
     if (item.image) {
+      const media = document.createElement("span");
+      media.className = "related-reading-media";
+      const badge = document.createElement("span");
+      badge.className = "cover-issue";
+      const num = /article-(\d+)\.html/i.exec(item.href || "");
+      badge.textContent = num ? String(parseInt(num[1], 10)).padStart(2, "0") : "";
       const image = document.createElement("img");
       image.className = "related-reading-image";
       image.src = item.image;
       image.alt = item.imageAlt || "";
       image.loading = "lazy";
       image.decoding = "async";
-      card.appendChild(image);
+      media.append(badge, image);
+      card.appendChild(media);
     }
     const copy = document.createElement("span");
     copy.className = "related-reading-copy";

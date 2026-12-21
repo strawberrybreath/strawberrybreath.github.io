@@ -273,12 +273,13 @@ function articleCard(article, index, interactiveTags = false) {
   const item = document.createElement("article");
   item.className = "article-list-item";
   item.dataset.articleTheme = article.theme || "";
+  const issueNumber = Number((article.href.match(/article-(\d+)\.html/) || [null, String(index + 1)])[1]);
   const image = article.image ? `
     <a class="article-list-image" href="${article.href}" tabindex="-1" aria-hidden="true">
+      <span class="cover-issue">${String(issueNumber).padStart(2, "0")}</span>
       <img src="${article.image}" alt="${article.imageAlt || ""}" loading="lazy" decoding="async">
     </a>` : "";
   const date = article.date && article.dateLabel ? `<time class="article-list-date" datetime="${article.date}">${article.dateLabel}</time>` : "";
-  const issueNumber = Number((article.href.match(/article-(\d+)\.html/) || [null, String(index + 1)])[1]);
   const issue = `<span class="article-issue" aria-label="第${issueNumber}期"><span class="article-issue-prefix">第</span><span class="article-issue-number">${issueNumber}</span><span class="article-issue-suffix">期</span></span>`;
   const tags = (article.tags || []).map(tag => interactiveTags
     ? `<button class="article-tag" type="button" data-filter-tag="${tag}" aria-label="按标签筛选：${tag}">${tag}</button>`
@@ -290,6 +291,16 @@ function articleCard(article, index, interactiveTags = false) {
   </div>`;
   return item;
 }
+
+// One-line editor's note per topic family (shown when a tag filter is active).
+const tagNotes = {
+  "女性主义": "关于女性处境、选择与主体性的追问",
+  "社会观察": "拆开那些被当作理所当然的日常结构",
+  "亲密关系": "爱情、友谊与亲密，如何在现实里被重新定义",
+  "自我成长": "关于自律、快乐，以及如何与自己相处",
+  "文学艺术": "电影、小说、诗歌与歌词里的女性与人生",
+  "历史文化": "猎巫、红楼与那些被时间掩埋的细节"
+};
 
 document.addEventListener("DOMContentLoaded", () => {
   const ordered = [...articles].sort((a,b) => b.date.localeCompare(a.date));
@@ -307,6 +318,22 @@ document.addEventListener("DOMContentLoaded", () => {
   const reset=document.querySelector("[data-reset-article-filters]");
   const tagHost=document.querySelector("[data-tag-filters]");
   let activeTag="", bodyIndex={}, bodyIndexPromise=null, version=0;
+
+  // Shareable tag views: articles.html?tag=女性主义
+  try{
+    const preset=new URLSearchParams(location.search).get("tag");
+    if(preset&&ordered.some(article=>(article.tags||[]).includes(preset)))activeTag=preset;
+  }catch(error){}
+
+  // Editorial note shown under the filter status when a tag is active
+  let tagNote=document.querySelector("[data-tag-note]");
+  if(!tagNote&&activeLabel&&activeLabel.parentElement){
+    tagNote=document.createElement("p");
+    tagNote.className="article-tag-note";
+    tagNote.setAttribute("data-tag-note","");
+    tagNote.hidden=true;
+    activeLabel.parentElement.insertAdjacentElement("afterend",tagNote);
+  }
 
   function applyTagFilter(tag){
     activeTag=activeTag===tag?"":tag;
@@ -373,6 +400,23 @@ document.addEventListener("DOMContentLoaded", () => {
       if(activeTag)selected.push("#"+activeTag);
       activeLabel.textContent=selected.length?"当前筛选："+selected.join(" · "):"按标签浏览，也可以搜索标题、标签和正文";
     }
+    if(tagNote){
+      if(activeTag){
+        tagNote.hidden=false;
+        const name=document.createElement("strong");
+        name.textContent=activeTag;
+        const text=document.createElement("span");
+        text.textContent=`${tagNotes[activeTag]||"这个标签下的文章"} · 共 ${visible} 篇`;
+        tagNote.replaceChildren(name,text);
+      }else{
+        tagNote.hidden=true;
+      }
+    }
+    try{
+      const url=new URL(location.href);
+      if(activeTag)url.searchParams.set("tag",activeTag);else url.searchParams.delete("tag");
+      history.replaceState(null,"",url.pathname+url.search+url.hash);
+    }catch(error){}
     tagHost?.querySelectorAll("[data-filter-tag]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.filterTag===activeTag)));
   };
   search?.addEventListener("input",updateResults);
