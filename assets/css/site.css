@@ -3329,3 +3329,11 @@ html.site-night .article-hero > .issue-stamp {
   .article-hero > .issue-stamp .issue-stamp__number { font-size: 9px; }
   .article-hero > .issue-stamp .issue-stamp__number b { font-size: 15px; }
 }
+
+
+/* Font consistency: Chinese brand name must use the same complete LXGW WenKai
+   face as the site's body text, not the separately subsetted heading serif. */
+body:not(.article-page) .brand-text strong,
+.article-page .brand-text small {
+  font-family: var(--font-body);
+}
