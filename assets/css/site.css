@@ -66,17 +66,14 @@ body:not(.article-page) .site-header {
   white-space: nowrap;
 }
 .brand-text strong {
-  font-family: var(--font-display);
-  font-size: 19px;
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: .01em;
-  color: var(--ink);
-}
-body:not(.article-page) .brand-text strong {
+  /* The Chinese brand name must use the Chinese serif face on every page.
+     Playfair Display is reserved for Latin display text. */
   font-family: var(--font-serif);
   font-size: 18px;
+  font-weight: 600;
+  line-height: 1.1;
   letter-spacing: .08em;
+  color: var(--ink);
 }
 .brand-text small {
   /* the Chinese site name always speaks in the heading serif, like on home / archive / about */
