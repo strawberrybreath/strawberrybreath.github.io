@@ -1422,20 +1422,6 @@ html.site-night .feminist-links-heading { color: var(--fam-berry-strong-night); 
   font-size: 12px;
   color: var(--ink-2);
 }
-.article-publication-meta span {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 12px;
-  border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
-  border-radius: var(--radius-pill);
-  background: var(--accent-wash);
-  color: var(--accent-strong);
-  font-family: var(--font-body);
-  font-size: 12.5px;
-  font-weight: 700;
-  line-height: 1.5;
-  letter-spacing: .05em;
-}
 .article-publication-meta time {
   font-family: var(--font-ui);
   font-size: 12px;
@@ -3108,4 +3094,118 @@ html.site-night .site-header::before {
   text-justify: inter-character;
   text-align-last: start;
   text-wrap: wrap;
+}
+
+
+/* Publication row: circular strawberry-press style seal + concise theme key */
+.article-publication-meta {
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 18px;
+}
+.article-publication-meta__left {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+.article-publication-meta .issue-stamp {
+  position: relative;
+  display: flex;
+  flex: 0 0 82px;
+  width: 82px;
+  height: 82px;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 8px;
+  border: 3px double currentColor;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--card) 58%, transparent);
+  color: var(--accent-strong);
+  font-family: var(--font-body);
+  text-align: center;
+  line-height: 1.2;
+  letter-spacing: .06em;
+  transform: rotate(-4deg);
+  transform-origin: center;
+}
+.article-publication-meta .issue-stamp::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed currentColor;
+  border-radius: 50%;
+  opacity: .55;
+  pointer-events: none;
+}
+.article-publication-meta .issue-stamp__brand,
+.article-publication-meta .issue-stamp__number {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-body);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: .04em;
+}
+.article-publication-meta .issue-stamp__brand { font-size: 9px; }
+.article-publication-meta .issue-stamp__number { font-size: 11px; }
+.article-publication-meta .issue-stamp__number b {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.article-publication-meta time {
+  white-space: nowrap;
+}
+.article-theme-inline {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  color: var(--accent-strong);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+.article-theme-inline__swatch {
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  border: 1px solid color-mix(in srgb, var(--accent-strong) 45%, transparent);
+  border-radius: 4px;
+  background: var(--accent);
+  box-shadow: 0 1px 4px rgba(48,45,41,.12);
+}
+html.site-night .article-theme-inline__swatch {
+  border-color: rgba(255,255,255,.22);
+  box-shadow: none;
+}
+@media (max-width: 600px) {
+  .article-publication-meta { gap: 10px; }
+  .article-publication-meta__left { gap: 10px; }
+  .article-publication-meta .issue-stamp {
+    flex-basis: 72px;
+    width: 72px;
+    height: 72px;
+    padding: 7px;
+  }
+  .article-publication-meta .issue-stamp__brand { font-size: 8px; }
+  .article-publication-meta .issue-stamp__number { font-size: 10px; }
+  .article-publication-meta .issue-stamp__number b { font-size: 16px; }
+  .article-publication-meta time { font-size: 11px; }
+  .article-theme-inline { gap: 6px; font-size: 12px; }
+  .article-theme-inline__swatch { width: 15px; height: 15px; flex-basis: 15px; }
 }
