@@ -66,9 +66,9 @@ body:not(.article-page) .site-header {
   white-space: nowrap;
 }
 .brand-text strong {
-  /* The Chinese brand name must use the Chinese serif face on every page.
-     Playfair Display is reserved for Latin display text. */
-  font-family: var(--font-serif);
+  /* Keep every Chinese character in the brand name on the same Kai face.
+     The Latin display face is reserved for English wordmarks. */
+  font-family: var(--font-body);
   font-size: 18px;
   font-weight: 600;
   line-height: 1.1;
