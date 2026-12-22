@@ -44,7 +44,6 @@ body {
 
 /* ---------- Articles: one family per issue (by subject) ---------- */
 body.enola-article-page,     /* 01 她不是谁的“小姐”  女性主义 */
-body.tobacco-article-page,   /* 04 烟盒里的女性处境  女性主义 */
 body.article09-page,         /* 09 重男轻女          女性主义 */
 body.article14-page,         /* 14 你以为的价值      女性主义 */
 body.article17-page,         /* 17 谁替他预设了孩子  女性主义 */
@@ -67,7 +66,8 @@ body.witch-article-page {    /* 02 女巫不曾消失      历史文化 */
 
 body.poem-article-page,      /* 03 重读《氓》        文学艺术 */
 body.redchamber-page,        /* 05 大观园的梦醒了    文学艺术 */
-body.article16-page,\nbody.article20-page {        /* 16 那些「主义」/20 Shall We Talk · 文学艺术 */
+body.article16-page,
+body.article20-page {        /* 16 那些「主义」/20 Shall We Talk · 文学艺术 */
   --accent: var(--fam-plum);
   --accent-strong: var(--fam-plum-strong);
   --accent-wash: var(--fam-plum-wash);
@@ -94,6 +94,7 @@ body.article11-page {        /* 11 为什么越来越难快乐 自我成长 */
   --accent-strong-night: var(--fam-olive-strong-night);
 }
 
+body.tobacco-article-page,   /* 04 烟盒里的女性处境  公共议题 */
 body.article08-page,         /* 08 语言的通货膨胀    社会观察 */
 body.article12-page,         /* 12 为什么彼此竞争    社会观察 */
 body.article15-page {        /* 15 婚姻与生育        社会观察 */
@@ -105,7 +106,7 @@ body.article15-page {        /* 15 婚姻与生育        社会观察 */
 }
 
 /* ---------- Cards: same mapping via data-article-theme ---------- */
-[data-article-theme="issue01"], [data-article-theme="issue04"], [data-article-theme="issue09"],
+[data-article-theme="issue01"], [data-article-theme="issue09"],
 [data-article-theme="issue14"], [data-article-theme="issue17"], [data-article-theme="issue18"],
 [data-article-theme="issue19"] {
   --accent: var(--fam-berry);
@@ -142,7 +143,7 @@ body.article15-page {        /* 15 婚姻与生育        社会观察 */
   --accent-night: var(--fam-olive-night);
   --accent-strong-night: var(--fam-olive-strong-night);
 }
-[data-article-theme="issue08"], [data-article-theme="issue12"], [data-article-theme="issue15"] {
+[data-article-theme="issue04"], [data-article-theme="issue08"], [data-article-theme="issue12"], [data-article-theme="issue15"] {
   --accent: var(--fam-teal);
   --accent-strong: var(--fam-teal-strong);
   --accent-wash: var(--fam-teal-wash);
@@ -162,4 +163,62 @@ html.site-night [data-article-theme] {
   --accent: var(--accent-night);
   --accent-strong: var(--accent-strong-night);
   --accent-wash: #1B1F1D;
+}
+
+
+/* ---------- Article ending: the issue's own colour signature ---------- */
+.article-theme-note {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 34px 0 26px;
+  padding: 17px 19px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 14px;
+  background: var(--accent-wash);
+}
+.article-theme-note__swatch {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--accent);
+  box-shadow: 0 2px 8px rgba(48, 45, 41, .12);
+}
+.article-theme-note__copy { min-width: 0; display: grid; gap: 3px; }
+.article-theme-note__eyebrow {
+  margin: 0;
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: .12em;
+}
+.article-theme-note__title {
+  margin: 0;
+  color: var(--accent-strong);
+  font-size: 15px;
+  font-weight: 700;
+}
+.article-theme-note__description {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.65;
+}
+html.site-night .article-theme-note {
+  background: #1B1F1D;
+  border-color: rgba(255,255,255,.12);
+  border-left-color: #777D78;
+}
+html.site-night .article-theme-note__swatch {
+  background: #777D78;
+  box-shadow: none;
+}
+html.site-night .article-theme-note__title,
+html.site-night .article-theme-note__description,
+html.site-night .article-theme-note__eyebrow { color: var(--ink-2); }
+@media (max-width: 600px) {
+  .article-theme-note { margin: 28px 0 22px; padding: 14px 15px; gap: 12px; }
+  .article-theme-note__swatch { flex-basis: 30px; width: 30px; height: 30px; }
 }
