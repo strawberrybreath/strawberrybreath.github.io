@@ -222,3 +222,13 @@ html.site-night .article-theme-note__eyebrow { color: var(--ink-2); }
   .article-theme-note { margin: 28px 0 22px; padding: 14px 15px; gap: 12px; }
   .article-theme-note__swatch { flex-basis: 30px; width: 30px; height: 30px; }
 }
+
+/* Night mode follows the site's neutral dark palette; issue colours are day-mode identifiers only. */
+html.site-night body,
+html.site-night [data-article-theme] {
+  --accent: #B8B8B2;
+  --accent-strong: #D0D0CC;
+  --accent-wash: #1B1F1D;
+  --accent-night: #B8B8B2;
+  --accent-strong-night: #D0D0CC;
+}
