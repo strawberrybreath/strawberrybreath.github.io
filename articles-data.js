@@ -1,6 +1,19 @@
 /* Article catalogue: one source of truth for home cards, archive filters and search. */
 const articles = [
   {
+    "title": "《Shall We Talk》：我们真的有在好好听彼此说话吗？",
+    "href": "article-20.html",
+    "date": "2026-12-22",
+    "dateLabel": "2026年12月22日",
+    "description": "从一碗汤、一块屏幕和一段沉默出发，重新思考亲子关系、亲密关系，以及我们如何真正看见一个独立而真实的人。",
+    "image": "https://i.scdn.co/image/b8fb7118afb1c87bff2197dbf54913e63b633e28",
+    "imageAlt": "陈奕迅2001年粤语专辑《Shall We Dance? Shall We Talk!》封面",
+    "theme": "issue20",
+    "tags": ["文学艺术","亲密关系","社会观察"],
+    "related": ["article-06.html", "article-13.html", "article-19.html"]
+  },
+
+  {
     "title": "未婚未育：我们到底亏欠了谁？",
     "href": "article-19.html",
     "date": "2026-12-19",
