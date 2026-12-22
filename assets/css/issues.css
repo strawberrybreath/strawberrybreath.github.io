@@ -166,63 +166,6 @@ html.site-night [data-article-theme] {
 }
 
 
-/* ---------- Article ending: the issue's own colour signature ---------- */
-.article-theme-note {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin: 34px 0 26px;
-  padding: 17px 19px;
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--accent);
-  border-radius: 14px;
-  background: var(--accent-wash);
-}
-.article-theme-note__swatch {
-  flex: 0 0 34px;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: var(--accent);
-  box-shadow: 0 2px 8px rgba(48, 45, 41, .12);
-}
-.article-theme-note__copy { min-width: 0; display: grid; gap: 3px; }
-.article-theme-note__eyebrow {
-  margin: 0;
-  color: var(--ink-2);
-  font-family: var(--font-ui);
-  font-size: 10px;
-  letter-spacing: .12em;
-}
-.article-theme-note__title {
-  margin: 0;
-  color: var(--accent-strong);
-  font-size: 15px;
-  font-weight: 700;
-}
-.article-theme-note__description {
-  margin: 0;
-  color: var(--ink-2);
-  font-size: 12px;
-  line-height: 1.65;
-}
-html.site-night .article-theme-note {
-  background: #1B1F1D;
-  border-color: rgba(255,255,255,.12);
-  border-left-color: #777D78;
-}
-html.site-night .article-theme-note__swatch {
-  background: #777D78;
-  box-shadow: none;
-}
-html.site-night .article-theme-note__title,
-html.site-night .article-theme-note__description,
-html.site-night .article-theme-note__eyebrow { color: var(--ink-2); }
-@media (max-width: 600px) {
-  .article-theme-note { margin: 28px 0 22px; padding: 14px 15px; gap: 12px; }
-  .article-theme-note__swatch { flex-basis: 30px; width: 30px; height: 30px; }
-}
-
 /* Night mode follows the site's neutral dark palette; issue colours are day-mode identifiers only. */
 html.site-night body,
 html.site-night [data-article-theme] {
