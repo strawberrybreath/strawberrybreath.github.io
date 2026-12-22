@@ -67,7 +67,7 @@ body.witch-article-page {    /* 02 女巫不曾消失      历史文化 */
 
 body.poem-article-page,      /* 03 重读《氓》        文学艺术 */
 body.redchamber-page,        /* 05 大观园的梦醒了    文学艺术 */
-body.article16-page {        /* 16 那些「主义」      文学/思想 */
+body.article16-page,\nbody.article20-page {        /* 16 那些「主义」/20 Shall We Talk · 文学艺术 */
   --accent: var(--fam-plum);
   --accent-strong: var(--fam-plum-strong);
   --accent-wash: var(--fam-plum-wash);
@@ -121,7 +121,7 @@ body.article15-page {        /* 15 婚姻与生育        社会观察 */
   --accent-night: var(--fam-umber-night);
   --accent-strong-night: var(--fam-umber-strong-night);
 }
-[data-article-theme="issue03"], [data-article-theme="issue05"], [data-article-theme="issue16"] {
+[data-article-theme="issue03"], [data-article-theme="issue05"], [data-article-theme="issue16"], [data-article-theme="issue20"] {
   --accent: var(--fam-plum);
   --accent-strong: var(--fam-plum-strong);
   --accent-wash: var(--fam-plum-wash);
