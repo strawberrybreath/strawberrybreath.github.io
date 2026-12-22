@@ -1560,10 +1560,10 @@ html.site-night .article-hero {
   font-family: var(--font-body);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
-  letter-spacing: .01em;
+  letter-spacing: normal;
   color: var(--ink);
 }
-.essay-content > p { margin: 0 0 1.25em; text-wrap: pretty; }
+.essay-content > p { margin: 0 0 1.15em; text-wrap: wrap; }
 .essay-content h2 {
   margin: 2.1em 0 .75em;
   padding-left: 16px;
@@ -2305,7 +2305,7 @@ section[class$="-ending"]:not(.lyric-ending) > p:not([class]) {
 }
 
 @media (max-width: 760px) {
-  :root { --fs-body: 18px; --lh-body: 1.92; }
+  :root { --fs-body: 17.5px; --lh-body: 1.95; }
 
   /* header: one compact row; brand + ring + nav */
   .site-header {
@@ -3092,4 +3092,20 @@ html.site-night .site-header::before {
 }
 @media (prefers-reduced-motion: reduce) {
   .site-header::before { transition: none; }
+}
+
+
+/* ==========================================================================
+16 · Article paragraphs follow the About-page paragraph setting
+   same size, leading, tracking and measure — with both edges flush
+   ========================================================================== */
+.essay-content > p,
+.essay-content li,
+.essay-content .idea-scene,
+.essay-content .idea-takeaway,
+.home-profile-inner p {
+  text-align: justify;
+  text-justify: inter-character;
+  text-align-last: start;
+  text-wrap: wrap;
 }
