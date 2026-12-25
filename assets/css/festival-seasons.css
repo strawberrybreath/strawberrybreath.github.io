@@ -1,0 +1,58 @@
+/* Strawberry Breath Festival Seasons · Christmas */
+:root{--sb-xmas-pine:#355344;--sb-xmas-berry:#B94B42;--sb-xmas-gold:#C5A66A}
+html.sb-xmas .home-wordmark{color:var(--sb-xmas-pine)}
+html.sb-xmas .site-nav>a.is-current,html.sb-xmas .site-nav>a[aria-current=page]{color:var(--sb-xmas-pine);background:rgba(53,83,68,.09)}
+html.sb-xmas .site-nav>a:hover{color:var(--sb-xmas-berry);background:rgba(185,75,66,.075)}
+html.sb-xmas.site-night .home-wordmark{color:#B9C9BD}
+.sb-xmas-garland{position:absolute;z-index:5;pointer-events:none;left:4%;right:4%;top:-12px;height:34px;overflow:visible}
+.sb-xmas-garland svg{width:100%;height:100%;overflow:visible}
+.sb-xmas-garland .bell{transform-box:fill-box;transform-origin:top center;animation:sb-bell-sway 4.8s ease-in-out infinite}
+@keyframes sb-bell-sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.sb-xmas-rain{position:fixed;inset:0;z-index:450;pointer-events:none;overflow:hidden}
+.sb-xmas-rain-side{position:absolute;top:0;bottom:0;width:min(11vw,150px)}.sb-xmas-rain-side.left{left:0}.sb-xmas-rain-side.right{right:0}
+.sb-xmas-flake{position:absolute;top:-34px;left:var(--x);font-size:var(--size);color:var(--tone);opacity:0;animation:sb-snow-fall var(--duration) linear forwards}
+@keyframes sb-snow-fall{0%{opacity:0;transform:translate3d(0,-10px,0)}8%{opacity:var(--opacity)}90%{opacity:var(--opacity)}100%{opacity:0;transform:translate3d(var(--drift),105vh,0) rotate(var(--spin))}}
+.sb-xmas-scenes{position:fixed;z-index:2;left:0;right:0;bottom:0;height:180px;pointer-events:none;display:none}
+.sb-xmas-scenes:before{content:"";position:absolute;left:0;right:0;bottom:0;height:45px;background:linear-gradient(0deg,rgba(220,229,224,.82),rgba(220,229,224,0));clip-path:polygon(0 40%,12% 20%,24% 45%,38% 24%,54% 50%,70% 18%,84% 42%,100% 18%,100% 100%,0 100%)}
+.sb-xmas-scene{position:absolute;bottom:14px;width:clamp(86px,9vw,142px);height:auto;filter:drop-shadow(0 4px 4px rgba(50,60,48,.08))}
+.sb-xmas-scene.left{left:max(8px,calc((100vw - 1240px)/2 - 145px))}.sb-xmas-scene.right{right:max(8px,calc((100vw - 1240px)/2 - 145px))}
+body.home-page:not(.about-page):not(.error-page) .sb-xmas-scenes,body.archive-page .sb-xmas-scenes{display:block}
+@media(max-width:1100px){.sb-xmas-scenes{display:none!important}.sb-xmas-rain-side{width:6vw}}
+.sb-xmas-letter-entry{display:inline-flex;align-items:center;gap:7px;margin:18px auto 0;padding:7px 12px;border:1px solid rgba(185,75,66,.24);border-radius:999px;background:rgba(255,255,255,.36);color:var(--sb-xmas-berry);font:600 12px/1.2 var(--font-ui,Georgia,serif);cursor:pointer;transition:transform .25s ease,background .25s ease}
+.sb-xmas-letter-entry:hover{transform:translateY(-2px);background:rgba(255,255,255,.68)}.sb-xmas-letter-entry svg{width:19px;height:17px;flex:none}
+html.site-night .sb-xmas-letter-entry{background:rgba(255,255,255,.045);color:#D9A29A;border-color:rgba(217,162,154,.28)}
+.sb-xmas-toast{position:fixed;z-index:700;top:88px;left:50%;transform:translate(-50%,-8px);max-width:calc(100vw - 32px);padding:9px 16px;border:1px solid rgba(197,166,106,.34);border-radius:999px;background:rgba(250,247,239,.94);color:#355344;box-shadow:0 8px 24px rgba(40,35,25,.08);font:13px/1.5 var(--font-body,serif);text-align:center;opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease;white-space:nowrap}
+.sb-xmas-toast.is-visible{opacity:1;transform:translate(-50%,0)}html.site-night .sb-xmas-toast{background:#232B27;color:#D9E1DC}
+.sb-xmas-dialog{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(30,34,30,.43);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s}
+.sb-xmas-dialog[open]{opacity:1;visibility:visible}.sb-xmas-dialog::backdrop{background:transparent}
+.sb-xmas-dialog-panel{position:relative;width:min(580px,calc(100vw - 30px));max-height:min(88vh,850px);overflow:auto;border:1px solid rgba(197,166,106,.48);border-radius:22px;background:#F4F0E8;color:#302D29;box-shadow:0 24px 80px rgba(18,24,20,.28);padding:24px 28px 22px;transform:translateY(14px) scale(.985);transition:transform .38s cubic-bezier(.2,.75,.25,1)}
+.sb-xmas-dialog[open] .sb-xmas-dialog-panel{transform:translateY(0) scale(1)}
+.sb-xmas-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(53,83,68,.08);color:#355344;font-size:22px;cursor:pointer}
+.sb-xmas-skip{position:absolute;left:17px;bottom:14px;border:0;background:none;color:#7C776D;font:12px/1.4 var(--font-body,serif);text-decoration:underline;cursor:pointer}
+.sb-xmas-envelope-stage{position:relative;width:min(350px,78vw);height:220px;margin:22px auto 24px;perspective:900px}
+.sb-xmas-envelope{position:absolute;left:50%;bottom:12px;width:100%;height:174px;transform:translateX(-50%);filter:drop-shadow(0 12px 12px rgba(70,53,35,.12))}
+.sb-xmas-env-back{position:absolute;inset:0;background:#E6DCCB;border:1px solid #CDBFA9;border-radius:7px}
+.sb-xmas-letter-paper{position:absolute;z-index:1;left:9%;bottom:10px;width:82%;height:148px;padding:13px 10px;background:#FBF8F0;border:1px solid #E2D8C8;text-align:center;transform:translateY(0);display:grid;place-items:start center;color:#355344}
+.sb-xmas-letter-paper svg{width:100%;height:40px}.sb-xmas-letter-paper span{font:italic 17px Georgia,serif}
+.sb-xmas-env-front{position:absolute;z-index:3;inset:0;background:#E9DFCF;clip-path:polygon(0 0,50% 62%,100% 0,100% 100%,0 100%);border-radius:5px}
+.sb-xmas-env-flap{position:absolute;z-index:4;left:0;top:0;width:100%;height:100%;background:#F0E6D7;clip-path:polygon(0 0,100% 0,50% 64%);transform-origin:50% 0;backface-visibility:hidden}
+.sb-xmas-wax{position:absolute;z-index:5;left:50%;top:49%;width:42px;height:42px;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 28%,#D46B60,#A83D38 70%);color:#F4D8B9;font:17px Georgia,serif}
+.sb-xmas-blade{position:absolute;z-index:8;right:-18px;top:20px;width:190px;height:34px;opacity:0;transform:translate(24px,8px) rotate(-8deg);filter:drop-shadow(0 3px 2px rgba(30,30,30,.18))}
+.sb-xmas-cut-line{position:absolute;z-index:7;left:8%;right:8%;top:5px;height:2px;background:linear-gradient(90deg,transparent,#B94B42,#B94B42,transparent);opacity:0}
+.sb-xmas-dialog.is-opening .sb-xmas-blade{animation:sb-blade-in .55s .42s ease-out forwards,sb-blade-cut .72s 1.05s ease-in-out forwards}
+.sb-xmas-dialog.is-opening .sb-xmas-cut-line{animation:sb-cut .72s 1.08s ease-in-out forwards}
+.sb-xmas-dialog.is-opening .sb-xmas-env-flap{animation:sb-flap-open .65s 1.86s cubic-bezier(.2,.7,.2,1) forwards}
+.sb-xmas-dialog.is-opening .sb-xmas-wax{animation:sb-wax-break .35s 1.75s ease-in forwards}
+.sb-xmas-dialog.is-opening .sb-xmas-letter-paper{animation:sb-paper-out .75s 2.2s cubic-bezier(.2,.7,.2,1) forwards}
+.sb-xmas-dialog.is-opening .sb-xmas-envelope{animation:sb-envelope-settle .7s 2.18s ease forwards}
+@keyframes sb-blade-in{to{opacity:1;transform:translate(-4px,0) rotate(0)}}@keyframes sb-blade-cut{to{opacity:0;transform:translate(-220px,12px) rotate(5deg)}}@keyframes sb-cut{to{opacity:.9;transform:scaleX(1)}}@keyframes sb-flap-open{to{transform:rotateX(180deg);opacity:.86}}@keyframes sb-wax-break{to{opacity:0;transform:translate(-50%,-40%) scale(.55) rotate(25deg)}}@keyframes sb-paper-out{to{transform:translateY(-92px)}}@keyframes sb-envelope-settle{to{transform:translateX(-50%) translateY(12px)}}
+.sb-xmas-card-content{display:none;max-width:480px;margin:0 auto;padding:8px 2px 12px;opacity:0}
+.sb-xmas-dialog.is-revealed .sb-xmas-envelope-stage{display:none}.sb-xmas-dialog.is-revealed .sb-xmas-card-content{display:block;animation:sb-card-reveal .65s ease forwards}
+@keyframes sb-card-reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.sb-xmas-card-art{display:block;width:100%;height:80px;margin:0 auto 4px}.sb-xmas-card-title{text-align:center;margin:0;color:#355344;font:normal clamp(27px,5vw,36px)/1.15 Georgia,serif}
+.sb-xmas-card-date{text-align:center;margin:8px 0 19px;color:#9A7650;font:600 10px/1.3 var(--font-ui,Arial,sans-serif);letter-spacing:.17em}
+.sb-xmas-card-copy{font:15px/1.95 var(--font-body,"KaiTi",serif);color:#302D29}.sb-xmas-card-copy p{margin:0 0 12px}.sb-xmas-card-copy .salutation{font-weight:600}
+.sb-xmas-card-sign{text-align:right;margin-top:18px;color:#355344;font:italic 18px/1.5 Georgia,serif}.sb-xmas-card-sign small{display:block;font:12px/1.5 var(--font-ui,Arial,sans-serif);letter-spacing:.1em}
+.sb-xmas-dialog.is-revealed .sb-xmas-skip{display:none}
+@media(max-width:600px){.sb-xmas-dialog{padding:10px}.sb-xmas-dialog-panel{padding:22px 18px 24px;border-radius:18px;max-height:91vh}.sb-xmas-envelope-stage{height:200px;margin:20px auto}.sb-xmas-blade{width:155px;right:-8px}.sb-xmas-card-copy{font-size:14px;line-height:1.9}.sb-xmas-letter-entry{margin-top:13px}}
+@media(prefers-reduced-motion:reduce){.sb-xmas-garland .bell,.sb-xmas-flake,.sb-xmas-dialog-panel,.sb-xmas-letter-entry{animation:none!important;transition:none!important}.sb-xmas-rain{display:none!important}.sb-xmas-dialog.is-opening .sb-xmas-blade,.sb-xmas-dialog.is-opening .sb-xmas-cut-line,.sb-xmas-dialog.is-opening .sb-xmas-env-flap,.sb-xmas-dialog.is-opening .sb-xmas-wax,.sb-xmas-dialog.is-opening .sb-xmas-letter-paper,.sb-xmas-dialog.is-opening .sb-xmas-envelope{animation:none!important}.sb-xmas-dialog.is-opening .sb-xmas-envelope-stage{display:none}.sb-xmas-dialog.is-opening .sb-xmas-card-content{display:block;opacity:1}}
