@@ -1,7 +1,4 @@
-/* Related reading + issue pager.
-   - Related picks: use the hand-curated `related` list first (up to 3), then fill
-     with the closest-dated articles that share at least one tag.
-   - Pager: keep the existing 上一篇/下一篇 markup; build it when a page has none. */
+/* Related reading + issue pager. Keep pagination consistent on every issue page. */
 document.addEventListener("DOMContentLoaded", () => {
   const host = document.querySelector("[data-related-reading]");
   if (!host || typeof articles === "undefined" || !Array.isArray(articles)) return;
@@ -46,16 +43,20 @@ function pagerPlaceholder(className, label, text) {
 }
 
 function buildPager(host, ordered, index) {
-  if (document.querySelector(".article-pagination")) return;
   const older = ordered[index + 1];
   const newer = ordered[index - 1];
   const all = "查看全部 " + ordered.length + " 期";
-  const nav = document.createElement("section");
-  nav.className = "article-pagination";
+  let nav = document.querySelector(".article-pagination");
+  if (!nav) {
+    nav = document.createElement("section");
+    nav.className = "article-pagination";
+    host.insertAdjacentElement("beforebegin", nav);
+  }
   nav.setAttribute("aria-label", "文章导航");
-  nav.appendChild(older ? pagerLink(older, "上一篇") : pagerPlaceholder("article-pagination-prev", "往期文章", all));
-  nav.appendChild(newer ? pagerLink(newer, "下一篇") : pagerPlaceholder("article-pagination-next", "全部文章", all));
-  host.insertAdjacentElement("beforebegin", nav);
+  nav.replaceChildren(
+    older ? pagerLink(older, "上一篇") : pagerPlaceholder("article-pagination-prev", "往期文章", all),
+    newer ? pagerLink(newer, "下一篇") : pagerPlaceholder("article-pagination-next", "全部文章", all)
+  );
 }
 
 function renderRelated(host, ordered, article) {
