@@ -1,6 +1,19 @@
 /* Article catalogue: one source of truth for home cards, archive filters and search. */
 const articles = [
   {
+    "title": "当女性有了权力，世界就有了母亲",
+    "href": "article-21.html",
+    "date": "2026-12-29",
+    "dateLabel": "2026年12月29日",
+    "description": "从马拉维高级酋长特蕾莎·卡辛达莫托反对童婚、推动女孩重返校园的故事出发，思考女性权力、教育与主体性。",
+    "image": "https://www.aljazeera.com/wp-content/uploads/2016/03/b54f8a77d1aa479399009a503e27fc6a_18.jpeg?quality=80&resize=770%2C513",
+    "imageAlt": "马拉维高级酋长特蕾莎·卡辛达莫托，摄影：Hannah McNeish / Al Jazeera",
+    "theme": "issue21",
+    "tags": ["女性主义","社会观察"],
+    "related": ["article-19.html", "article-18.html"]
+  },
+
+  {
     "title": "《Shall We Talk》：我们真的有在好好听彼此说话吗？",
     "href": "article-20.html",
     "date": "2026-12-22",
