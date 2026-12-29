@@ -79,3 +79,12 @@ html.sb-xmas.site-night .home-wordmark-line:last-child{color:#E6A09A}
 .sb-xmas-flake{display:block;width:var(--size);height:var(--size);color:var(--tone)}
 .sb-xmas-flake svg{display:block;width:100%;height:100%;filter:drop-shadow(0 1px 1px rgba(45,55,48,.08))}
 @media(max-width:600px){.sb-xmas-garland{left:8%;right:8%;bottom:-16px;height:20px}.sb-xmas-wordmark-wrap{margin-bottom:14px}.sb-xmas-wordmark-wrap .sb-xmas-letter-entry{width:auto;height:auto;padding:6px 10px;justify-content:center;margin-bottom:10px}.sb-xmas-wordmark-wrap .sb-xmas-letter-entry span{display:inline;font-size:9px;letter-spacing:.045em}.sb-xmas-rain-side{width:8vw}}
+
+
+/* Festival effects belong to site-level pages, never to focused article reading. */
+body.article-page .sb-xmas-garland,
+body.article-page .sb-xmas-rain,
+body.article-page .sb-xmas-scenes,
+body.article-page .sb-xmas-toast,
+body.article-page .sb-xmas-dialog,
+body.article-page .sb-xmas-letter-entry { display:none !important; }
