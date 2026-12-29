@@ -175,3 +175,14 @@ html.site-night [data-article-theme] {
   --accent-night: #B8B8B2;
   --accent-strong-night: #D0D0CC;
 }
+
+
+/* ---------- Issue 21: women, power and girls' education ---------- */
+body.article21-page,
+[data-article-theme="issue21"] {
+  --accent: #914B45;
+  --accent-strong: #703A35;
+  --accent-wash: #F3E7E3;
+  --accent-night: #B8B8B2;
+  --accent-strong-night: #D0D0CC;
+}
