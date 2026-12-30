@@ -204,7 +204,7 @@ const articles = [
     "dateLabel": "2026年10月28日",
     "description": "当亲情、友情、陪伴与归属感逐渐集中到伴侣身上，我们是不是正在让爱情替整个社会关系网络买单？",
     "image": "assets/covers/issue10.webp",
-    "imageAlt": "中国列车车厢内，一名乘客独自坐在窗边看手机",
+    "imageAlt": "列车车厢内，一名乘客独自坐在窗边",
     "theme": "issue10",
     "tags": [
       "亲密关系",
