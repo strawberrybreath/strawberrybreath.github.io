@@ -45,7 +45,7 @@ const articles = [
     "date": "2026-12-18",
     "dateLabel": "2026年12月18日",
     "description": "从1971年两个女孩的提问，到女性在政治、科学、司法、经济、文学、艺术、体育与航天领域的进展。通过人物与数据，观察女性走过的路与仍未消失的差距。",
-    "image": "assets/covers/issue18.webp",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Hong_Wang2_c.Simons_Foundation.jpg",
     "imageAlt": "新华社记者李睿摄，2026年菲尔兹奖得主王虹肖像",
     "theme": "issue18",
     "tags": ["女性主义","社会观察"],
