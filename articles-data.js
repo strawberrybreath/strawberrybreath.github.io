@@ -22,7 +22,7 @@ const articles = [
     "image": "https://i.scdn.co/image/b8fb7118afb1c87bff2197dbf54913e63b633e28",
     "imageAlt": "陈奕迅2001年粤语专辑《Shall We Dance? Shall We Talk!》封面",
     "theme": "issue20",
-    "tags": ["文学艺术","亲密关系","社会观察"],
+    "tags": ["亲密关系","社会观察"],
     "related": ["article-06.html", "article-13.html", "article-19.html"]
   },
 
@@ -61,7 +61,7 @@ const articles = [
     "image": "assets/covers/issue17.webp",
     "imageAlt": "奥诺雷·杜米埃《Plaisirs de la paternité》第18幅，1846—1849年石版画，巴黎卡纳瓦莱博物馆藏（CC0）",
     "theme": "issue17",
-    "tags": ["女性主义","社会观察","亲密关系"],
+    "tags": ["女性主义","社会观察"],
     "related": ["article-16.html", "article-14.html"]
   },
 
@@ -99,7 +99,7 @@ const articles = [
     "image": "assets/covers/issue14.webp",
     "imageAlt": "一位女性在暖色光线中凝视镜中的自己，摄影：Becca Correia / Pexels",
     "theme": "issue14",
-    "tags": ["女性主义","亲密关系","自我成长"],
+    "tags": ["女性主义","自我成长"],
     "related": ["article-13.html", "article-09.html", "article-07.html"]
   },
 
@@ -206,7 +206,7 @@ const articles = [
     "image": "assets/covers/issue06.webp",
     "imageAlt": "陈奕迅2005年专辑《U 87》封面",
     "theme": "issue06",
-    "tags": ["亲密关系","文学艺术","自我成长"],
+    "tags": ["亲密关系","自我成长"],
     "related": [
       "article-03.html",
       "article-07.html",
@@ -222,7 +222,7 @@ const articles = [
     "image": "assets/covers/issue05.webp",
     "imageAlt": "人民文学出版社《红楼梦》四十周年纪念版书籍封面",
     "theme": "issue05",
-    "tags": ["女性主义","文学艺术","历史文化"],
+    "tags": ["女性主义","文学艺术"],
     "related": [
       "article-01.html",
       "article-02.html",
@@ -254,7 +254,7 @@ const articles = [
     "image": "assets/covers/issue03.webp",
     "imageAlt": "国家图书馆展出的宋刻本毛诗注疏古籍",
     "theme": "issue03",
-    "tags": ["亲密关系","女性主义","文学艺术"],
+    "tags": ["亲密关系","女性主义"],
     "related": [
       "article-06.html",
       "article-07.html",
@@ -270,7 +270,7 @@ const articles = [
     "image": "assets/covers/issue02.webp",
     "imageAlt": "Monstrous Regiment 1976年《Vinegar Tom》原始演出黑白剧照",
     "theme": "issue02",
-    "tags": ["女性主义","历史文化","社会观察"],
+    "tags": ["女性主义","历史文化"],
     "related": [
       "article-04.html",
       "article-05.html",
@@ -286,7 +286,7 @@ const articles = [
     "image": "assets/covers/issue01.webp",
     "imageAlt": "电影《Enola Holmes》第一部官方海报",
     "theme": "issue01",
-    "tags": ["女性主义","自我成长","文学艺术"],
+    "tags": ["女性主义","自我成长"],
     "related": [
       "article-02.html",
       "article-05.html",
