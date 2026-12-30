@@ -377,7 +377,7 @@ const articles = [
       "article-03.html"
     ]
   }
-]
+];
 
 function articleCard(article, index, interactiveTags = false) {
   const item = document.createElement("article");
