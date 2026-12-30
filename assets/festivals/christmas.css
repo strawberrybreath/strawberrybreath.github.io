@@ -1,0 +1,198 @@
+/* Strawberry Breath · 圣诞主题样式
+   只在 html.festival-christmas 下生效，由 festival-seasons.js 在节日期间加载。
+   不改字体、字号与排版；只调公共配色并加装饰层。所有装饰层不接收点击。 */
+
+/* ---------- 公共配色：纸色略暖、站名与导航转深绿、选中态转圣诞红 ---------- */
+html.festival-christmas {
+  --xmas-green: #1E3D2B;
+  --xmas-green-2: #2C5540;
+  --xmas-red: #BE3B27;
+  --xmas-gold: #B58738;
+}
+html.festival-christmas body {
+  --paper: #F2EDE0;
+  --grid: rgba(60, 78, 58, .055);
+  --line: rgba(46, 64, 48, .2);
+  background-color: #F2EDE0;
+}
+html.festival-christmas.site-night body {
+  --paper: #0B100D;
+  --grid: rgba(210, 225, 205, .028);
+  --line: rgba(255, 255, 255, .13);
+  background-color: #0B100D;
+}
+html.festival-christmas .brand-text strong,
+html.festival-christmas .brand-text small { color: var(--xmas-green); }
+html.festival-christmas .site-nav > a { color: var(--xmas-green); }
+html.festival-christmas .site-nav > a:hover,
+html.festival-christmas .site-nav > a.is-current,
+html.festival-christmas .site-nav > a[aria-current="page"] {
+  color: var(--xmas-red);
+  background: rgba(190, 59, 39, .1);
+}
+html.festival-christmas .site-nav > a.is-current .nav-en,
+html.festival-christmas .site-nav > a[aria-current="page"] .nav-en { color: var(--xmas-red); }
+html.festival-christmas.site-night .brand-text strong,
+html.festival-christmas.site-night .brand-text small,
+html.festival-christmas.site-night .site-nav > a { color: #DCE6D6; }
+html.festival-christmas.site-night .site-nav > a:hover,
+html.festival-christmas.site-night .site-nav > a.is-current,
+html.festival-christmas.site-night .site-nav > a[aria-current="page"] { color: #F0A992; background: rgba(226, 122, 99, .16); }
+html.festival-christmas.site-night .site-nav > a.is-current .nav-en,
+html.festival-christmas.site-night .site-nav > a[aria-current="page"] .nav-en { color: #F0A992; }
+
+/* 首页英文标题：第一行深绿、第二行圣诞红 */
+html.festival-christmas .home-wordmark { color: var(--xmas-green); }
+html.festival-christmas .home-wordmark-line:nth-child(2) { color: var(--xmas-red); }
+html.festival-christmas.site-night .home-wordmark { color: #E9E2D2; text-shadow: none; }
+html.festival-christmas.site-night .home-wordmark-line:nth-child(2) { color: #E27A63; }
+
+/* ---------- 挂饰：挂在顶栏下沿，压在导航与按钮之下 ---------- */
+.xmas-garland {
+  position: absolute;
+  top: calc(100% - 16px);
+  left: 0;
+  width: 100%;
+  z-index: -2;
+  pointer-events: none;
+  transition: opacity .35s ease, transform .35s ease;
+}
+.xmas-garland svg { display: block; width: 100%; height: auto; overflow: visible; }
+/* 下滑后淡出，不挡正文 */
+html.xmas-scrolled .xmas-garland { opacity: 0; transform: translateY(-14px); }
+html.festival-christmas.site-night .xmas-garland { filter: brightness(.82) saturate(.9); }
+@media (max-width: 760px) {
+  .xmas-garland { top: calc(100% - 10px); }
+}
+
+/* ---------- 首页：贺卡入口 + 圣诞帽 ---------- */
+.xmas-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  margin: 0 0 12px;
+  padding: 5px 14px 5px 8px;
+  border: 1px solid rgba(190, 59, 39, .3);
+  border-radius: var(--radius-pill, 999px);
+  background: rgba(251, 247, 238, .78);
+  color: var(--xmas-red);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  letter-spacing: .06em;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
+}
+.xmas-entry:hover { background: rgba(190, 59, 39, .08); border-color: rgba(190, 59, 39, .5); }
+.xmas-entry-icon { display: inline-block; flex: 0 0 28px; width: 28px; height: 22px; }
+.xmas-entry-icon svg { display: block; width: 100%; height: 100%; }
+html.festival-christmas.site-night .xmas-entry { background: rgba(22, 26, 24, .7); border-color: rgba(240, 169, 146, .35); color: #F0A992; }
+
+.xmas-wordmark { position: relative; }
+.xmas-hat {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  pointer-events: none;
+}
+.xmas-hat svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* ---------- 飘落：两侧留白带内，fixed 层，不接收点击 ---------- */
+.xmas-fall { position: fixed; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
+.xmas-fall i { position: absolute; top: -120px; display: block; will-change: transform; animation: xmas-fall var(--dur) linear var(--delay) infinite; }
+.xmas-fall svg { display: block; width: 100%; height: auto; overflow: visible; }
+@keyframes xmas-fall {
+  0%   { transform: translate3d(0, -14vh, 0) rotate(0deg); }
+  25%  { transform: translate3d(calc(var(--sway) * .5), 22vh, 0) rotate(calc(var(--rot) * .25)); }
+  50%  { transform: translate3d(var(--sway), 50vh, 0) rotate(calc(var(--rot) * .5)); }
+  75%  { transform: translate3d(calc(var(--sway) * .4), 78vh, 0) rotate(calc(var(--rot) * .78)); }
+  100% { transform: translate3d(0, 116vh, 0) rotate(var(--rot)); }
+}
+html.festival-christmas.site-night .xmas-fall { filter: brightness(.68) saturate(.82); }
+html.xmas-card-open .xmas-fall { display: none; }
+
+/* ---------- 两侧雪景：宽屏且两侧留白足够时才出现 ---------- */
+.xmas-scene { display: none; }
+.xmas-scene.is-on {
+  display: block;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  pointer-events: none;
+  --xmas-side: 280px;
+}
+.xmas-scene svg { display: block; width: 100%; height: auto; overflow: visible; }
+.xmas-scene-ground { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(54px, 6vw, 96px) !important; }
+.xmas-scene-left { position: absolute; left: 0; bottom: 0; width: var(--xmas-side); }
+.xmas-scene-right { position: absolute; right: 0; bottom: 0; width: calc(var(--xmas-side) * 1.12); }
+html.festival-christmas.site-night .xmas-scene { filter: brightness(.62) saturate(.8); }
+
+/* ---------- 贺卡 ---------- */
+.xmas-card-backdrop[hidden] { display: none; }
+.xmas-card-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2400;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(24, 20, 16, .52);
+}
+.xmas-card {
+  position: relative;
+  width: min(92vw, 520px);
+  max-height: 88vh;
+  overflow: auto;
+  border-radius: 8px;
+  background: #FBF7EE;
+  box-shadow: 0 30px 80px rgba(20, 15, 10, .4);
+  outline: none;
+  opacity: 0;
+  transform: translateY(14px) scale(.98);
+  transition: opacity .28s ease, transform .28s ease;
+}
+.xmas-card-backdrop.is-open .xmas-card { opacity: 1; transform: none; }
+.xmas-card-art { height: 190px; overflow: hidden; }
+.xmas-card-art svg { display: block; width: 100%; height: 100%; }
+.xmas-card-body { padding: 20px 30px 26px; text-align: center; color: #2A2622; }
+.xmas-card-kicker { margin: 0 0 6px; font-family: var(--font-ui); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #BE3B27; }
+.xmas-card h2 { margin: 0 0 14px; font-family: var(--font-serif); font-size: 22px; color: #1E3D2B; }
+.xmas-card p { margin: 0 0 12px; font-family: var(--font-body); font-size: 15.5px; line-height: 1.95; text-align: justify; color: #2A2622; }
+.xmas-card .xmas-card-kicker { text-align: center; font-size: 11px; line-height: 1.5; color: #BE3B27; }
+.xmas-card .xmas-card-sign { margin-top: 16px; font-family: "Playfair Display", Georgia, serif; font-style: italic; text-align: right; color: #BE3B27; }
+.xmas-card-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(251, 247, 238, .86);
+  color: #2A2622;
+  font-size: 21px;
+  line-height: 1;
+  cursor: pointer;
+}
+.xmas-card-close:hover { background: #fff; }
+html.xmas-card-open { overflow: hidden; }
+
+@media (max-width: 760px) {
+  .xmas-entry { font-size: 11.5px; padding: 4px 12px 4px 7px; margin-bottom: 10px; }
+  .xmas-entry-icon { flex-basis: 24px; width: 24px; height: 19px; }
+  .xmas-card-art { height: 150px; }
+  .xmas-card-body { padding: 18px 22px 22px; }
+  .xmas-card p { font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-fall { display: none; }
+  .xmas-garland, .xmas-card { transition: none; }
+}
+@media print {
+  .xmas-garland, .xmas-fall, .xmas-scene, .xmas-entry, .xmas-hat, .xmas-card-backdrop { display: none !important; }
+}
