@@ -9,10 +9,15 @@ const articles = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Theresa_Kachindamoto.jpg",
     "imageAlt": "特蕾莎·卡辛达莫托肖像，2018年，摄影：Nafarroako Gobernua，Wikimedia Commons（CC BY-SA 3.0）",
     "theme": "issue21",
-    "tags": ["女性主义","社会观察"],
-    "related": ["article-19.html", "article-18.html"]
+    "tags": [
+      "女性主义",
+      "社会观察"
+    ],
+    "related": [
+      "article-20.html",
+      "article-19.html"
+    ]
   },
-
   {
     "title": "《Shall We Talk》：我们真的有在好好听彼此说话吗？",
     "href": "article-20.html",
@@ -22,10 +27,15 @@ const articles = [
     "image": "https://i.scdn.co/image/b8fb7118afb1c87bff2197dbf54913e63b633e28",
     "imageAlt": "陈奕迅2001年粤语专辑《Shall We Dance? Shall We Talk!》封面",
     "theme": "issue20",
-    "tags": ["亲密关系","社会观察"],
-    "related": ["article-06.html", "article-13.html", "article-19.html"]
+    "tags": [
+      "亲密关系",
+      "社会观察"
+    ],
+    "related": [
+      "article-19.html",
+      "article-18.html"
+    ]
   },
-
   {
     "title": "未婚未育：我们到底亏欠了谁？",
     "href": "article-19.html",
@@ -35,10 +45,15 @@ const articles = [
     "image": "assets/covers/issue19.webp",
     "imageAlt": "中国母亲一边抱着年幼的孩子，一边准备餐食，呈现家庭照料与日常家务交织的场景；图片来源：新京报",
     "theme": "issue19",
-    "tags": ["女性主义","社会观察"],
-    "related": ["article-17.html", "article-15.html"]
+    "tags": [
+      "女性主义",
+      "社会观察"
+    ],
+    "related": [
+      "article-18.html",
+      "article-20.html"
+    ]
   },
-
   {
     "title": "那些曾经不被允许的未来",
     "href": "article-18.html",
@@ -46,12 +61,17 @@ const articles = [
     "dateLabel": "2026年12月18日",
     "description": "从1971年两个女孩的提问，到女性在政治、科学、司法、经济、文学、艺术、体育与航天领域的进展。通过人物与数据，观察女性走过的路与仍未消失的差距。",
     "image": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Hong_Wang2_c.Simons_Foundation.jpg",
-    "imageAlt": "新华社记者李睿摄，2026年菲尔兹奖得主王虹肖像",
+    "imageAlt": "Simons Foundation 拍摄的中国数学家王虹肖像，2026年菲尔兹奖得主",
     "theme": "issue18",
-    "tags": ["女性主义","社会观察"],
-    "related": ["article-17.html", "article-14.html"]
+    "tags": [
+      "女性主义",
+      "社会观察"
+    ],
+    "related": [
+      "article-19.html",
+      "article-17.html"
+    ]
   },
-
   {
     "title": "谁替他预设了一个孩子？",
     "href": "article-17.html",
@@ -61,10 +81,15 @@ const articles = [
     "image": "assets/covers/issue17.webp",
     "imageAlt": "奥诺雷·杜米埃《Plaisirs de la paternité》第18幅，1846—1849年石版画，巴黎卡纳瓦莱博物馆藏（CC0）",
     "theme": "issue17",
-    "tags": ["女性主义","社会观察"],
-    "related": ["article-16.html", "article-14.html"]
+    "tags": [
+      "女性主义",
+      "社会观察"
+    ],
+    "related": [
+      "article-18.html",
+      "article-19.html"
+    ]
   },
-
   {
     "title": "那些「主义」，究竟在回答人生的什么问题？",
     "href": "article-16.html",
@@ -74,10 +99,15 @@ const articles = [
     "image": "assets/article-16-cover.svg",
     "imageAlt": "由池塘、猫咪、人物侧影、天平、书籍、城市、劳动、山路与星空组成的思想拼贴画",
     "theme": "issue16",
-    "tags": ["社会观察","自我成长"],
-    "related": ["article-15.html", "article-14.html", "article-07.html"]
+    "tags": [
+      "社会观察",
+      "自我成长"
+    ],
+    "related": [
+      "article-17.html",
+      "article-15.html"
+    ]
   },
-
   {
     "title": "婚姻与生育，为什么成了父母的执念？",
     "href": "article-15.html",
@@ -87,8 +117,14 @@ const articles = [
     "image": "assets/covers/issue15.webp",
     "imageAlt": "纪录片《Leftover Women》中，徐敏与父母共进午餐的场景",
     "theme": "issue15",
-    "tags": ["社会观察","亲密关系"],
-    "related": ["article-14.html", "article-09.html"]
+    "tags": [
+      "社会观察",
+      "亲密关系"
+    ],
+    "related": [
+      "article-16.html",
+      "article-17.html"
+    ]
   },
   {
     "title": "你以为的价值，可能只是别人设下的标准",
@@ -99,10 +135,15 @@ const articles = [
     "image": "assets/covers/issue14.webp",
     "imageAlt": "一位女性在暖色光线中凝视镜中的自己，摄影：Becca Correia / Pexels",
     "theme": "issue14",
-    "tags": ["女性主义","自我成长"],
-    "related": ["article-13.html", "article-09.html", "article-07.html"]
+    "tags": [
+      "女性主义",
+      "自我成长"
+    ],
+    "related": [
+      "article-13.html",
+      "article-16.html"
+    ]
   },
-
   {
     "title": "重新定义亲密关系：友情也可以是人生的答案",
     "href": "article-13.html",
@@ -112,8 +153,14 @@ const articles = [
     "image": "assets/covers/issue13.webp",
     "imageAlt": "芒果TV综艺《后会友期》节目剧照",
     "theme": "issue13",
-    "tags": ["女性主义","亲密关系"],
-    "related": ["article-10.html", "article-05.html"]
+    "tags": [
+      "女性主义",
+      "亲密关系"
+    ],
+    "related": [
+      "article-14.html",
+      "article-15.html"
+    ]
   },
   {
     "title": "为什么我们总在彼此竞争，却很少追问竞争从何而来？",
@@ -124,10 +171,14 @@ const articles = [
     "image": "assets/covers/issue12.webp",
     "imageAlt": "1892年曼彻斯特棉纺厂内部的历史照片，来源：Wikimedia Commons",
     "theme": "issue12",
-    "tags": ["社会观察"],
-    "related": ["article-11.html", "article-10.html"]
+    "tags": [
+      "社会观察"
+    ],
+    "related": [
+      "article-11.html",
+      "article-10.html"
+    ]
   },
-
   {
     "title": "便利的时代，我们为什么反而越来越难快乐？",
     "href": "article-11.html",
@@ -137,10 +188,15 @@ const articles = [
     "image": "assets/covers/issue11.webp",
     "imageAlt": "一台老式胶片相机的近景，摄影：RetroSupply / Unsplash",
     "theme": "issue11",
-    "tags": ["社会观察","自我成长"],
-    "related": ["article-10.html", "article-07.html", "article-08.html"]
+    "tags": [
+      "社会观察",
+      "自我成长"
+    ],
+    "related": [
+      "article-12.html",
+      "article-10.html"
+    ]
   },
-
   {
     "title": "当爱情开始承担整个社会的重量",
     "href": "article-10.html",
@@ -150,8 +206,14 @@ const articles = [
     "image": "assets/covers/issue10.webp",
     "imageAlt": "中国列车车厢内，一名乘客独自坐在窗边看手机",
     "theme": "issue10",
-    "tags": ["亲密关系","社会观察"],
-    "related": ["article-09.html", "article-03.html", "article-06.html"]
+    "tags": [
+      "亲密关系",
+      "社会观察"
+    ],
+    "related": [
+      "article-11.html",
+      "article-09.html"
+    ]
   },
   {
     "title": "重男轻女：当偏见成为代际传递的枷锁",
@@ -162,8 +224,14 @@ const articles = [
     "image": "assets/covers/issue09.webp",
     "imageAlt": "母亲与女儿坐在餐桌旁，女儿神情若有所思",
     "theme": "issue09",
-    "tags": ["女性主义","社会观察"],
-    "related": ["article-10.html", "article-05.html", "article-02.html"]
+    "tags": [
+      "女性主义",
+      "社会观察"
+    ],
+    "related": [
+      "article-10.html",
+      "article-08.html"
+    ]
   },
   {
     "title": "语言的通货膨胀：当「爱你」沦为一句谢谢",
@@ -174,11 +242,13 @@ const articles = [
     "image": "assets/covers/issue08.webp",
     "imageAlt": "阳光下摊开的书本，摄影：Jessika Arraes / Pexels",
     "theme": "issue08",
-    "tags": ["社会观察","文学艺术"],
+    "tags": [
+      "社会观察",
+      "文学艺术"
+    ],
     "related": [
-      "article-07.html",
-      "article-04.html",
-      "article-02.html"
+      "article-09.html",
+      "article-10.html"
     ]
   },
   {
@@ -190,11 +260,13 @@ const articles = [
     "image": "assets/covers/issue07.webp",
     "imageAlt": "德国哲学家伊曼努尔·康德约1790年的肖像",
     "theme": "issue07",
-    "tags": ["自我成长","历史文化"],
+    "tags": [
+      "自我成长",
+      "历史文化"
+    ],
     "related": [
       "article-06.html",
-      "article-08.html",
-      "article-03.html"
+      "article-11.html"
     ]
   },
   {
@@ -206,11 +278,13 @@ const articles = [
     "image": "assets/covers/issue06.webp",
     "imageAlt": "陈奕迅2005年专辑《U 87》封面",
     "theme": "issue06",
-    "tags": ["亲密关系","自我成长"],
+    "tags": [
+      "亲密关系",
+      "自我成长"
+    ],
     "related": [
-      "article-03.html",
       "article-07.html",
-      "article-08.html"
+      "article-03.html"
     ]
   },
   {
@@ -222,11 +296,13 @@ const articles = [
     "image": "assets/covers/issue05.webp",
     "imageAlt": "人民文学出版社《红楼梦》四十周年纪念版书籍封面",
     "theme": "issue05",
-    "tags": ["女性主义","文学艺术"],
+    "tags": [
+      "女性主义",
+      "文学艺术"
+    ],
     "related": [
-      "article-01.html",
-      "article-02.html",
-      "article-04.html"
+      "article-04.html",
+      "article-03.html"
     ]
   },
   {
@@ -238,11 +314,13 @@ const articles = [
     "image": "assets/covers/issue04.webp",
     "imageAlt": "不同国家烟草包装上的图形健康警示对比",
     "theme": "issue04",
-    "tags": ["女性主义","社会观察"],
+    "tags": [
+      "女性主义",
+      "社会观察"
+    ],
     "related": [
-      "article-02.html",
       "article-05.html",
-      "article-01.html"
+      "article-03.html"
     ]
   },
   {
@@ -254,11 +332,13 @@ const articles = [
     "image": "assets/covers/issue03.webp",
     "imageAlt": "国家图书馆展出的宋刻本毛诗注疏古籍",
     "theme": "issue03",
-    "tags": ["亲密关系","女性主义"],
+    "tags": [
+      "亲密关系",
+      "女性主义"
+    ],
     "related": [
-      "article-06.html",
-      "article-07.html",
-      "article-01.html"
+      "article-04.html",
+      "article-02.html"
     ]
   },
   {
@@ -270,10 +350,12 @@ const articles = [
     "image": "assets/covers/issue02.webp",
     "imageAlt": "Monstrous Regiment 1976年《Vinegar Tom》原始演出黑白剧照",
     "theme": "issue02",
-    "tags": ["女性主义","历史文化"],
+    "tags": [
+      "女性主义",
+      "历史文化"
+    ],
     "related": [
-      "article-04.html",
-      "article-05.html",
+      "article-03.html",
       "article-01.html"
     ]
   },
@@ -286,14 +368,16 @@ const articles = [
     "image": "assets/covers/issue01.webp",
     "imageAlt": "电影《Enola Holmes》第一部官方海报",
     "theme": "issue01",
-    "tags": ["女性主义","自我成长"],
+    "tags": [
+      "女性主义",
+      "自我成长"
+    ],
     "related": [
       "article-02.html",
-      "article-05.html",
-      "article-04.html"
+      "article-03.html"
     ]
   }
-];
+]
 
 function articleCard(article, index, interactiveTags = false) {
   const item = document.createElement("article");
