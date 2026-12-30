@@ -9,55 +9,9 @@ document.addEventListener("DOMContentLoaded", () => {
   if (index === -1) return;
   const article = ordered[index];
 
-  buildPager(host, ordered, index);
+  document.querySelectorAll('.article-pagination').forEach(nav => nav.remove());
   renderRelated(host, ordered, article);
 });
-
-function issueLabel(item) {
-  const match = /article-(\d+)/i.exec(item && item.href ? item.href : "");
-  return match ? "第" + parseInt(match[1], 10) + "期" : "";
-}
-
-function pagerLink(item, label) {
-  const link = document.createElement("a");
-  link.href = item.href;
-  const eyebrow = document.createElement("span");
-  eyebrow.textContent = label + (issueLabel(item) ? " · " + issueLabel(item) : "");
-  const title = document.createElement("strong");
-  title.textContent = item.title || "";
-  link.append(eyebrow, title);
-  return link;
-}
-
-// At the first / latest issue the empty slot links to the archive instead of showing a dead card.
-function pagerPlaceholder(className, label, text) {
-  const box = document.createElement("a");
-  box.className = className;
-  box.href = "articles.html";
-  const eyebrow = document.createElement("span");
-  eyebrow.textContent = label;
-  const title = document.createElement("strong");
-  title.textContent = text;
-  box.append(eyebrow, title);
-  return box;
-}
-
-function buildPager(host, ordered, index) {
-  const older = ordered[index + 1];
-  const newer = ordered[index - 1];
-  const all = "查看全部 " + ordered.length + " 期";
-  let nav = document.querySelector(".article-pagination");
-  if (!nav) {
-    nav = document.createElement("section");
-    nav.className = "article-pagination";
-    host.insertAdjacentElement("beforebegin", nav);
-  }
-  nav.setAttribute("aria-label", "文章导航");
-  nav.replaceChildren(
-    older ? pagerLink(older, "上一篇") : pagerPlaceholder("article-pagination-prev", "往期文章", all),
-    newer ? pagerLink(newer, "下一篇") : pagerPlaceholder("article-pagination-next", "全部文章", all)
-  );
-}
 
 function renderRelated(host, ordered, article) {
   const currentTags = new Set(article.tags || []);
@@ -80,22 +34,10 @@ function renderRelated(host, ordered, article) {
       (b.item.date || "").localeCompare(a.item.date || "")
     );
 
-  const picked = [];
-  const addPick = (item, manual) => {
-    if (!item || item.href === article.href || picked.some(entry => entry.item.href === item.href)) return;
-    const sharedTags = (item.tags || []).filter(tag => currentTags.has(tag));
-    picked.push({ item, sharedTags, manual });
-  };
-
-  const manualList = Array.isArray(article.related) ? article.related : [];
-  manualList.forEach(href => addPick(byHref.get(href), true));
-  const manualCount = picked.length;
-  if (picked.length < 2) {
-    scored.forEach(entry => {
-      if (picked.length < 2) addPick(entry.item, false);
-    });
-  }
-  const related = picked.slice(0, 3);
+  const related = scored.slice(0, 2).map(entry => ({
+    item: entry.item,
+    sharedTags: entry.sharedTags
+  }));
   if (!related.length) return;
 
   const heading = document.createElement("div");
@@ -108,9 +50,7 @@ function renderRelated(host, ordered, article) {
   title.textContent = "你可能还想读";
   const intro = document.createElement("p");
   intro.className = "related-reading-intro";
-  intro.textContent = manualCount > 0
-    ? "按主题与标签挑选的延伸阅读，每篇都与当前文章有所关联。"
-    : "优先推荐发布日期相近、并与你正在阅读的文章共享标签的文章。";
+  intro.textContent = "优先推荐发布日期相近、并与你正在阅读的文章共享标签的两篇文章。";
   heading.append(kicker, title, intro);
 
   const grid = document.createElement("div");
