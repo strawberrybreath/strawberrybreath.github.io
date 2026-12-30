@@ -42,12 +42,17 @@
 
 ## 本轮已经完成的修改
 
-1. 第21期移除三张未核实开放授权的 UN Women / UNICEF 图片，换成 Wikimedia Commons 开放许可图片：
+1. 第1期移除两张非必要电影剧照，保留海报及两张与文章论点直接相关的剧照，并补充 Netflix 官方影片页面和版权归属说明。
+2. 第2期以公有领域的德伦堡、纽伦堡历史木刻替换授权不明的图像；《女巫之锤》扉页补齐 Commons 文件页；Caryl Churchill 肖像替换为 CC BY-SA 4.0 素描，并移除 Duke University 未授权剧照。保留的1976年原始演出档案图已链接 Monstrous Regiment 的个人/教育用途条款。
+3. 第3期将雅昌艺术网图录中的清代采桑图替换为国立故宫博物院数字典藏的 CC0 陈枚《耕织图册·采桑》；国家图书馆宋刻本图像仍待核对数字化影像的再利用条件。
+4. 第8、9、10、14期补充 Pexels 免费图片许可说明；第11期补充 Unsplash 原图及许可链接；第10期删除无法确认的“中国列车”和“看手机”描述。
+5. 第18期将王虹封面替换为 Simons Foundation CC BY 4.0 肖像；玛丽·居里、屠呦呦、RBG 肖像换为有明确公有领域/CC BY-SA 许可记录的素材，扎哈·哈迪德补齐 CC BY 2.0 文件页和许可链接。
+6. 第21期移除三张未核实开放授权的 UN Women / UNICEF 图片，替换为 Wikimedia Commons 开放许可图片：
    - [Malawi class.jpg — CC BY-SA 2.0](https://commons.wikimedia.org/wiki/File:Malawi_class.jpg)
    - [Girl with nsima.jpg — 作者发布至公有领域](https://commons.wikimedia.org/wiki/File:Girl_with_nsima.jpg)
    - [Five kids riding a bicycle to school.jpg — CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Five_kids_riding_a_bicycle_to_school.jpg)
-2. 第21期为替换图片补充作者、原始文件页、许可链接，并明确说明图片是教育环境示意，不是文中人物。
-3. 第21期 Theresa Kachindamoto 封面原有 CC BY-SA 3.0 署名继续保留。
+7. 第21期为替换图片补充作者、原始文件页、许可链接，并明确说明图片是教育环境示意，不是文中人物；Theresa Kachindamoto 封面原有 CC BY-SA 3.0 署名继续保留。
+8. 从 GitHub 仓库删除了已被替换或不再使用的旧图像文件，避免旧版权素材继续留在公开仓库中。
 
 ## 尚待处理的高风险素材
 
