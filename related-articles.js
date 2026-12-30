@@ -1,4 +1,4 @@
-/* Related reading + issue pager. Keep pagination consistent on every issue page. */
+/* Related reading: show the two closest articles that share at least one tag. */
 document.addEventListener("DOMContentLoaded", () => {
   const host = document.querySelector("[data-related-reading]");
   if (!host || typeof articles === "undefined" || !Array.isArray(articles)) return;
@@ -15,7 +15,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function renderRelated(host, ordered, article) {
   const currentTags = new Set(article.tags || []);
-  const byHref = new Map(ordered.map(item => [item.href, item]));
   const currentDate = Date.parse((article.date || "") + "T00:00:00");
 
   const scored = ordered
@@ -54,7 +53,7 @@ function renderRelated(host, ordered, article) {
   heading.append(kicker, title, intro);
 
   const grid = document.createElement("div");
-  grid.className = "related-reading-grid" + (related.length >= 3 ? " related-reading-grid--three" : "");
+  grid.className = "related-reading-grid";
   related.forEach(({ item, sharedTags }) => {
     const card = document.createElement("a");
     card.className = "related-reading-card";
