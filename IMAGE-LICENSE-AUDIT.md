@@ -164,3 +164,38 @@
 
 
 - 第9期封面图片的正文 `img alt` 也已同步改为不推断亲属关系的客观画面描述，与 Open Graph / Twitter 图片替代文本保持一致。
+
+
+## 2026-12-31 第11—21期社交分享与图片授权审查
+
+### 社交分享图片替代文本
+
+- 第11—21期原先均缺少 Twitter 图片替代文本。本轮已补齐，并与各篇 Open Graph 图片替代文本统一。
+- 第13期原先把封面主视觉称为“节目剧照”，与实际封面不符；现已改为“《后会友期》节目主视觉”，并同步到 Open Graph、Twitter。
+- 已核对第11—21期 Open Graph 与 Twitter 图片替代文本一致；第13期描述也已和封面图片的正文 alt 对齐。
+- 第9期正文封面 alt 与分享描述已统一为不推断人物亲属关系的客观画面说明。
+
+### 第11—21期图片许可状态
+
+- **第11期**：胶片相机图片可追溯到 Unsplash 单张原始页面，并附 Unsplash License 链接；当前记录具备较清楚的来源与平台许可依据。
+- **第12期**：1892年曼彻斯特棉纺厂照片可追溯到 Wikimedia Commons 文件页，页面标注公有领域；来源记录较完整。
+- **第13期**：节目主视觉来自开屏新闻报道，报道署名“芒果TV供图”。这只能证明媒体报道中的图片来源，不能证明网站取得再发布许可；暂列授权待核。
+- **第14期**：女性镜前肖像可追溯到 Pexels 单张图片页，并附 Pexels License；来源记录较清楚。
+- **第15期**：纪录片《Leftover Women》剧照来自 Calgary Underground Film Festival 页面，页面明确标示版权归制片方；当前没有找到开放授权或再发布许可，列为版权待核。
+- **第16期**：封面为自制 SVG 拼贴；正文六张中文书籍封面属于现代出版物封面。书籍资料页能支持版本信息，但不等于封面图片授权，六张封面均列为授权待核。
+- **第17期**：封面杜米埃版画可追溯到巴黎博物馆藏品页，标示 CC0；来源和许可依据明确。
+- **第18期**：王虹肖像、玛丽·居里、屠呦呦、鲁斯·巴德·金斯伯格、扎哈·哈迪德肖像均有 Wikimedia Commons 文件页；需逐张按文件页具体许可履行署名及许可条件。现有页面已记录来源链接，但审查日志仍需保留逐张授权核验，不把“在 Commons”直接等同于全部公有领域。
+- **第19期**：新京报原文报道配图有来源链接，但没有查到允许个人网站再发布的明确许可；列为授权待核。
+- **第20期**：Spotify CDN 上的《Shall We Dance? Shall We Talk!》专辑封面为唱片版权素材，Apple Music 专辑链接只能支持专辑信息，不能证明封面可自由转载；列为版权待核。
+- **第21期**：Theresa Kachindamoto 肖像文件页标示 CC BY-SA 3.0；正文三张马拉维学校/儿童图片也有 Wikimedia Commons 文件页。各图需遵循对应文件页的具体许可和署名要求，不以一张图的许可替代其他图片的许可。
+
+### 第17、18、21期主要事实抽核
+
+- **第17期阿富汗教育与女性权利**：UNICEF / UNESCO 于2026年11月4日发布的信息支持“自2021年以来超过260万名阿富汗女孩无法接受中学教育”的表述；UNAMA 2026年10月8日通报确认2026年7—9月在赫拉特和喀布尔至少52名女性及1名女孩因着装规定相关理由被逮捕或拘留。文章对应数字与来源相符。参考：[UNICEF / UNESCO](https://www.unicef.org/afghanistan/press-releases/more-half-primary-school-age-children-afghanistan-outside-formal-education-unesco)、[UNAMA](https://unama.unmissions.org/en/press-releases/unama-expresses-concern-over-de-facto-authority-arrests-of-afghan-women-and-girls)。
+- **第18期政治代表性**：IPU / UN Women 2026年3月发布的数据支持女性占全球议会席位27.5%、内阁部长22.4%、议会议长19.9%，以及28个国家由女性担任国家元首和/或政府首脑。参考：[IPU / UN Women Women in Politics 2026](https://www.ipu.org/news/press-releases/2026-03/only-1-in-7-countries-led-woman-global-political-power-remains-dominated-men)。
+- **第18期菲尔兹奖**：国际数学联盟2026年官方名单列出 Hong Wang 为2026年得主；此前2014年 Maryam Mirzakhani、2022年 Maryna Viazovska 分别是首位和第二位女性得主，因此“第三位女性得主”表述成立。参考：[IMU 2026 Fields Medals](https://www.mathunion.org/imu-awards/fields-medal/fields-medals-2026)、[IMU历届获奖者](https://www.mathunion.org/imu-awards/fields-medal)。
+- **第21期马拉维童婚数据**：马拉维国家统计局《2024 Malawi DHS》表4.4显示，25—49岁女性中45.7%在18岁前结婚；15—19岁女性中3.4%在15岁前结婚。联合国马拉维办公室2025年8月21日声明记载，Kachindamoto辖区内超过3500桩童婚被宣布无效。正文所列数据与上述来源一致。参考：[马拉维国家统计局表4.4](https://nsomalawi.mw/wp-content/uploads/2026/06/2024-MDHS-Main-Report-2.pdf#page=112)、[联合国马拉维办公室声明](https://malawi.un.org/en/300228-un-malawi-statement-passing-senior-chief-theresa-kachindamoto)。
+
+### 当前边界
+
+本轮完成了社交分享替代文本修复和第11—21期主要图片来源分类；不是对全部文章逐句事实核查，也不表示所有图片均已取得转载授权。第13、15、16、19、20期的图片仍有明确版权/许可待核事项；第18、21期则需要逐张遵循 Commons 文件页许可。
