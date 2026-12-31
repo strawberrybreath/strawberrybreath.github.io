@@ -37,10 +37,10 @@
 /* ---------- Tokens ---------- */
 :root {
   /* paper & ink */
-  --paper: #F7F4ED;
-  --paper-2: #F4F0E8;
+  --paper: #F4F0E8;
+  --paper-2: #F0EBE2;
   --card: #FFFCF7;
-  --ink: #302B26;
+  --ink: #302D29;
   --ink-2: #5F574F;
   --muted: #6B6359;
   --line: rgba(72, 60, 48, .16);
@@ -48,10 +48,10 @@
   --grid: rgba(84, 71, 57, .05);
 
   /* brand */
-  --red: #E63F25;
+  --red: #C64B37;
   --link: #A6503D;
   --link-deep: #7E3D31;
-  --sage: #6E7659;
+  --sage: #858D70;
 
   /* ring & misc */
   --ring-rest: #E4DED2;
