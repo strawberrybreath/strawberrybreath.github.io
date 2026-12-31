@@ -34,18 +34,33 @@ jobs:
       - name: Install free font tooling
         run: python -m pip install fonttools brotli requests beautifulsoup4 lxml
 
-      - name: Rebuild LXGW WenKai and heading font subsets
-        run: python tools/subset-fonts.py
-
-      - name: Commit updated font subsets
+      - name: Rebuild and commit the latest font subsets
+        shell: bash
         run: |
-          if git diff --quiet -- assets/fonts; then
-            echo "Font subsets already include every current character."
-            exit 0
-          fi
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/fonts
-          git commit -m "Rebuild self-hosted font subsets for current site text"
-          git pull --rebase origin main
-          git push
+
+          for attempt in 1 2 3; do
+            echo "Rebuilding from the latest main branch (attempt $attempt)."
+            git fetch origin main
+            git reset --hard origin/main
+            python tools/subset-fonts.py
+
+            if git diff --quiet -- assets/fonts; then
+              echo "Font subsets already include every current character."
+              exit 0
+            fi
+
+            git add assets/fonts
+            git commit -m "Rebuild self-hosted font subsets for current site text"
+
+            if git push origin HEAD:main; then
+              echo "Updated font subsets pushed successfully."
+              exit 0
+            fi
+            echo "The main branch moved during the build; retrying from the latest commit."
+          done
+
+          echo "Could not publish font subsets after three attempts."
+          exit 1
