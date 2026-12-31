@@ -1,7 +1,7 @@
 /* Article catalogue: one source of truth for home cards, archive filters and search. */
 const articles = [
   {
-    "title": "当女性有了权力，世界就有了母亲",
+    "title": "当女性拥有权力，女孩就多了一种未来",
     "href": "article-21.html",
     "date": "2026-12-29",
     "dateLabel": "2026年12月29日",
