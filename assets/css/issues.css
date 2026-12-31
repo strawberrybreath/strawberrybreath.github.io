@@ -1,172 +1,231 @@
-/* ==========================================================================
-   Strawberry Breath · issues.css
-   Layer 3 of 4: the six topic-family colours and how issues map to them.
-   Accent  : rules, bars, large display type (≥ 24px) and decoration
-   Strong  : any accent-coloured text smaller than 24px (passes AA on wash)
-   Wash    : tinted surfaces (hero, ending card, highlights, chips)
-   ========================================================================== */
+/* Strawberry Breath · issue colours
+   Every article has its own editorial accent. Cards use the same issue token.
+   Small accent text uses the darker strong value for WCAG contrast.
+   Night mode deliberately removes all issue hues. */
 
 :root {
-  /* 女性主义 · 莓红 */
-  --fam-berry: #A6503D;  --fam-berry-strong: #7E3D31;  --fam-berry-wash: #F5E7E2;
-  --fam-berry-night: #E08D77; --fam-berry-strong-night: #F2B3A0;
-  /* 亲密关系 · 豆沙 */
-  --fam-clay: #9A5F6B;   --fam-clay-strong: #7A4450;   --fam-clay-wash: #F4E8EA;
-  --fam-clay-night: #DD97A5;  --fam-clay-strong-night: #F0B6C1;
-  /* 社会观察 · 黛青 */
-  --fam-teal: #3F666B;   --fam-teal-strong: #2E4E52;   --fam-teal-wash: #E6EEEE;
-  --fam-teal-night: #7FB9BF;  --fam-teal-strong-night: #A3D4D9;
-  /* 自我成长 · 橄榄 */
-  --fam-olive: #5F7253;  --fam-olive-strong: #47573E;  --fam-olive-wash: #EBEFE5;
-  --fam-olive-night: #9EC08A; --fam-olive-strong-night: #BBD6AA;
-  /* 文学艺术 · 紫灰 */
-  --fam-plum: #6A5D80;   --fam-plum-strong: #514566;   --fam-plum-wash: #EEEAF2;
-  --fam-plum-night: #B09FD0;  --fam-plum-strong-night: #CBBDE3;
-  /* 历史文化 · 赭棕 */
-  --fam-umber: #8A5A3F;  --fam-umber-strong: #6E4530;  --fam-umber-wash: #F3EAE2;
-  --fam-umber-night: #D19B79; --fam-umber-strong-night: #E7BBA0;
-
-  /* data palette for issue 18 charts */
+  --accent: #A6503D;
+  --accent-strong: #7E3D31;
+  --accent-wash: #F5E7E2;
+  --accent-night: #B8B8B2;
+  --accent-strong-night: #D0D0CC;
   --chart-yellow: #B98A2E;
   --chart-blue: #396A86;
   --chart-purple: #755A97;
   --chart-red: #B1454D;
 }
 
-/* Default palette (home, archive, about) = 女性主义 family */
-body {
-  --accent: var(--fam-berry);
-  --accent-strong: var(--fam-berry-strong);
-  --accent-wash: var(--fam-berry-wash);
-  --accent-night: var(--fam-berry-night);
-  --accent-strong-night: var(--fam-berry-strong-night);
+/* 01 */
+body.enola-article-page,
+[data-article-theme="issue01"] {
+  --accent: #78452F;
+  --accent-strong: #78452F;
+  --accent-wash: #EFE9E6;
+  --accent-night: #B8B8B2;
+  --accent-strong-night: #D0D0CC;
 }
 
-/* ---------- Articles: one family per issue (by subject) ---------- */
-body.enola-article-page,     /* 01 她不是谁的“小姐”  女性主义 */
-body.article09-page,         /* 09 重男轻女          女性主义 */
-body.article14-page,         /* 14 你以为的价值      女性主义 */
-body.article17-page,         /* 17 谁替他预设了孩子  女性主义 */
-body.article18-page,         /* 18 不被允许的未来    女性主义 */
-body.article19-page {        /* 19 未婚未育          女性主义 */
-  --accent: var(--fam-berry);
-  --accent-strong: var(--fam-berry-strong);
-  --accent-wash: var(--fam-berry-wash);
-  --accent-night: var(--fam-berry-night);
-  --accent-strong-night: var(--fam-berry-strong-night);
-}
-
-body.witch-article-page {    /* 02 女巫不曾消失      历史文化 */
-  --accent: var(--fam-umber);
-  --accent-strong: var(--fam-umber-strong);
-  --accent-wash: var(--fam-umber-wash);
-  --accent-night: var(--fam-umber-night);
-  --accent-strong-night: var(--fam-umber-strong-night);
-}
-
-body.poem-article-page,      /* 03 重读《氓》        文学艺术 */
-body.redchamber-page,        /* 05 大观园的梦醒了    文学艺术 */
-body.article16-page,
-body.article20-page {        /* 16 那些「主义」/20 Shall We Talk · 文学艺术 */
-  --accent: var(--fam-plum);
-  --accent-strong: var(--fam-plum-strong);
-  --accent-wash: var(--fam-plum-wash);
-  --accent-night: var(--fam-plum-night);
-  --accent-strong-night: var(--fam-plum-strong-night);
-}
-
-body.article06-page,         /* 06 葡萄成熟时        亲密关系 */
-body.article10-page,         /* 10 当爱情承担重量    亲密关系 */
-body.article13-page {        /* 13 重新定义亲密关系  亲密关系 */
-  --accent: var(--fam-clay);
-  --accent-strong: var(--fam-clay-strong);
-  --accent-wash: var(--fam-clay-wash);
-  --accent-night: var(--fam-clay-night);
-  --accent-strong-night: var(--fam-clay-strong-night);
-}
-
-body.article07-page,         /* 07 自律即自由        自我成长 */
-body.article11-page {        /* 11 为什么越来越难快乐 自我成长 */
-  --accent: var(--fam-olive);
-  --accent-strong: var(--fam-olive-strong);
-  --accent-wash: var(--fam-olive-wash);
-  --accent-night: var(--fam-olive-night);
-  --accent-strong-night: var(--fam-olive-strong-night);
-}
-
-body.tobacco-article-page,   /* 04 烟盒里的女性处境  公共议题 */
-body.article08-page,         /* 08 语言的通货膨胀    社会观察 */
-body.article12-page,         /* 12 为什么彼此竞争    社会观察 */
-body.article15-page {        /* 15 婚姻与生育        社会观察 */
-  --accent: var(--fam-teal);
-  --accent-strong: var(--fam-teal-strong);
-  --accent-wash: var(--fam-teal-wash);
-  --accent-night: var(--fam-teal-night);
-  --accent-strong-night: var(--fam-teal-strong-night);
-}
-
-/* ---------- Cards: same mapping via data-article-theme ---------- */
-[data-article-theme="issue01"], [data-article-theme="issue09"],
-[data-article-theme="issue14"], [data-article-theme="issue17"], [data-article-theme="issue18"],
-[data-article-theme="issue19"] {
-  --accent: var(--fam-berry);
-  --accent-strong: var(--fam-berry-strong);
-  --accent-wash: var(--fam-berry-wash);
-  --accent-night: var(--fam-berry-night);
-  --accent-strong-night: var(--fam-berry-strong-night);
-}
+/* 02 */
+body.witch-article-page,
 [data-article-theme="issue02"] {
-  --accent: var(--fam-umber);
-  --accent-strong: var(--fam-umber-strong);
-  --accent-wash: var(--fam-umber-wash);
-  --accent-night: var(--fam-umber-night);
-  --accent-strong-night: var(--fam-umber-strong-night);
-}
-[data-article-theme="issue03"], [data-article-theme="issue05"], [data-article-theme="issue16"], [data-article-theme="issue20"] {
-  --accent: var(--fam-plum);
-  --accent-strong: var(--fam-plum-strong);
-  --accent-wash: var(--fam-plum-wash);
-  --accent-night: var(--fam-plum-night);
-  --accent-strong-night: var(--fam-plum-strong-night);
-}
-[data-article-theme="issue06"], [data-article-theme="issue10"], [data-article-theme="issue13"] {
-  --accent: var(--fam-clay);
-  --accent-strong: var(--fam-clay-strong);
-  --accent-wash: var(--fam-clay-wash);
-  --accent-night: var(--fam-clay-night);
-  --accent-strong-night: var(--fam-clay-strong-night);
-}
-[data-article-theme="issue07"], [data-article-theme="issue11"] {
-  --accent: var(--fam-olive);
-  --accent-strong: var(--fam-olive-strong);
-  --accent-wash: var(--fam-olive-wash);
-  --accent-night: var(--fam-olive-night);
-  --accent-strong-night: var(--fam-olive-strong-night);
-}
-[data-article-theme="issue04"], [data-article-theme="issue08"], [data-article-theme="issue12"], [data-article-theme="issue15"] {
-  --accent: var(--fam-teal);
-  --accent-strong: var(--fam-teal-strong);
-  --accent-wash: var(--fam-teal-wash);
-  --accent-night: var(--fam-teal-night);
-  --accent-strong-night: var(--fam-teal-strong-night);
+  --accent: #4D4057;
+  --accent-strong: #4D4057;
+  --accent-wash: #EAE8EB;
+  --accent-night: #B8B8B2;
+  --accent-strong-night: #D0D0CC;
 }
 
-/* ---------- Night: lift accents so text stays legible on dark ---------- */
-html.site-night {
-  --chart-yellow: #D8AE58;
-  --chart-blue: #7FB4D4;
-  --chart-purple: #B49AD8;
-  --chart-red: #E08A8F;
-}
-html.site-night body,
-html.site-night [data-article-theme] {
-  --accent: var(--accent-night);
-  --accent-strong: var(--accent-strong-night);
-  --accent-wash: #1B1F1D;
+/* 03 */
+body.poem-article-page,
+[data-article-theme="issue03"] {
+  --accent: #435F5A;
+  --accent-strong: #435F5A;
+  --accent-wash: #E8ECEB;
+  --accent-night: #B8B8B2;
+  --accent-strong-night: #D0D0CC;
 }
 
+/* 04 */
+body.tobacco-article-page,
+[data-article-theme="issue04"] {
+  --accent: #454A47;
+  --accent-strong: #454A47;
+  --accent-wash: #E9E9E9;
+  --accent-night: #B8B8B2;
+  --accent-strong-night: #D0D0CC;
+}
 
-/* Night mode follows the site's neutral dark palette; issue colours are day-mode identifiers only. */
+/* 05 */
+body.redchamber-page,
+[data-article-theme="issue05"] {
+  --accent: #704650;
+  --accent-strong: #704650;
+  --accent-wash: #EEE9EA;
+  --accent-night: #B8B8B2;
+  --accent-strong-night: #D0D0CC;
+}
+
+/* 06 */
+body.article06-page,
+[data-article-theme="issue06"] {
+  --accent: #514257;
+  --accent-strong: #514257;
+  --accent-wash: #EAE8EB;
+  --accent-night: #B8B8B2;
+  --accent-strong-night: #D0D0CC;
+}
+
+/* 07 */
+body.article07-page,
+[data-article-theme="issue07"] {
+  --accent: #414F3D;
+  --accent-strong: #414F3D;
+  --accent-wash: #E8EAE8;
+  --accent-night: #B8B8B2;
+  --accent-strong-night: #D0D0CC;
+}
+
+/* 08 */
+body.article08-page,
+[data-article-theme="issue08"] {
+  --accent: #344956;
+  --accent-strong: #344956;
+  --accent-wash: #E7E9EB;
+  --accent-night: #B8B8B2;
+  --accent-strong-night: #D0D0CC;
+}
+
+/* 09 */
+body.article09-page,
+[data-article-theme="issue09"] {
+  --accent: #71413E;
+  --accent-strong: #71413E;
+  --accent-wash: #EEE8E8;
+  --accent-night: #B8B8B2;
+  --accent-strong-night: #D0D0CC;
+}
+
+/* 10 */
+body.article10-page,
+[data-article-theme="issue10"] {
+  --accent: #3D555C;
+  --accent-strong: #3D555C;
+  --accent-wash: #E8EBEB;
+  --accent-night: #B8B8B2;
+  --accent-strong-night: #D0D0CC;
+}
+
+/* 11 */
+body.article11-page,
+[data-article-theme="issue11"] {
+  --accent: #5D5944;
+  --accent-strong: #5D5944;
+  --accent-wash: #ECEBE9;
+  --accent-night: #B8B8B2;
+  --accent-strong-night: #D0D0CC;
+}
+
+/* 12 */
+body.article12-page,
+[data-article-theme="issue12"] {
+  --accent: #435B61;
+  --accent-strong: #435B61;
+  --accent-wash: #E8EBEC;
+  --accent-night: #B8B8B2;
+  --accent-strong-night: #D0D0CC;
+}
+
+/* 13 */
+body.article13-page,
+[data-article-theme="issue13"] {
+  --accent: #68434C;
+  --accent-strong: #68434C;
+  --accent-wash: #EDE8EA;
+  --accent-night: #B8B8B2;
+  --accent-strong-night: #D0D0CC;
+}
+
+/* 14 */
+body.article14-page,
+[data-article-theme="issue14"] {
+  --accent: #4C5944;
+  --accent-strong: #4C5944;
+  --accent-wash: #EAEBE9;
+  --accent-night: #B8B8B2;
+  --accent-strong-night: #D0D0CC;
+}
+
+/* 15 */
+body.article15-page,
+[data-article-theme="issue15"] {
+  --accent: #A87968;
+  --accent-strong: #835E51;
+  --accent-wash: #F5EFED;
+  --accent-night: #B8B8B2;
+  --accent-strong-night: #D0D0CC;
+}
+
+/* 16 */
+body.article16-page,
+[data-article-theme="issue16"] {
+  --accent: #81738A;
+  --accent-strong: #6D6175;
+  --accent-wash: #F0EEF1;
+  --accent-night: #B8B8B2;
+  --accent-strong-night: #D0D0CC;
+}
+
+/* 17 */
+body.article17-page,
+[data-article-theme="issue17"] {
+  --accent: #9B5555;
+  --accent-strong: #8F4E4E;
+  --accent-wash: #F3EBEB;
+  --accent-night: #B8B8B2;
+  --accent-strong-night: #D0D0CC;
+}
+
+/* 18 */
+body.article18-page,
+[data-article-theme="issue18"] {
+  --accent: #8B435C;
+  --accent-strong: #8B435C;
+  --accent-wash: #F1E8EB;
+  --accent-night: #B8B8B2;
+  --accent-strong-night: #D0D0CC;
+}
+
+/* 19 */
+body.article19-page,
+[data-article-theme="issue19"] {
+  --accent: #607A80;
+  --accent-strong: #51676C;
+  --accent-wash: #ECEFF0;
+  --accent-night: #B8B8B2;
+  --accent-strong-night: #D0D0CC;
+}
+
+/* 20 */
+body.article20-page,
+[data-article-theme="issue20"] {
+  --accent: #6A5D80;
+  --accent-strong: #6A5D80;
+  --accent-wash: #EDECF0;
+  --accent-night: #B8B8B2;
+  --accent-strong-night: #D0D0CC;
+}
+
+/* 21 */
+body.article21-page,
+[data-article-theme="issue21"] {
+  --accent: #914B45;
+  --accent-strong: #914B45;
+  --accent-wash: #F2E9E9;
+  --accent-night: #B8B8B2;
+  --accent-strong-night: #D0D0CC;
+}
+
+/* Night mode is intentionally neutral: no article-specific colour survives. */
 html.site-night body,
 html.site-night [data-article-theme] {
   --accent: #B8B8B2;
@@ -174,15 +233,8 @@ html.site-night [data-article-theme] {
   --accent-wash: #1B1F1D;
   --accent-night: #B8B8B2;
   --accent-strong-night: #D0D0CC;
-}
-
-
-/* ---------- Issue 21: women, power and girls' education ---------- */
-body.article21-page,
-[data-article-theme="issue21"] {
-  --accent: #914B45;
-  --accent-strong: #703A35;
-  --accent-wash: #F3E7E3;
-  --accent-night: #B8B8B2;
-  --accent-strong-night: #D0D0CC;
+  --chart-yellow: #D8AE58;
+  --chart-blue: #7FB4D4;
+  --chart-purple: #B49AD8;
+  --chart-red: #E08A8F;
 }
