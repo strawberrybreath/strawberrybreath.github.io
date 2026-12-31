@@ -148,3 +148,16 @@
 - **第1期**：除电影海报和剧照外，Nancy Springer、Harry Bradbeer、Millie Bobby Brown 三张人物肖像在页面中没有逐张标注原始图片来源及许可；目前审查记录未找到足以确认其开放授权的文件页。不得因人物资料链接存在，就推定肖像图片来源或许可已核实。
 - **第5期**：书籍封面及正文人物插图的图注目前主要写作品/人物名称，没有逐张列明图片原始页面、作者与许可。现有文章参考链接可以支持作品背景，但不能自动证明这些图片获得转载许可。
 - 以上项目暂列为**来源/授权待核**；本轮没有擅自删除或替换图片，以免在没有确认替代素材和视觉效果前改变文章表达。
+
+
+## 2026-12-31 第6—10期事实与理论核对补充
+
+- **第6期《葡萄成熟时》**：Universal Music Group 的官方音源元数据确认歌曲收录于《U 87》，词作者为黄伟文，曲作者为 Vincent Chow 与 Anfernee Cheung；与正文标注一致。参考：[Universal Music Group 官方音源元数据](https://www.youtube.com/watch?v=NCsVnmmNA3E)。
+- **第7期康德**：文章引用 Stanford Encyclopedia of Philosophy 的《Kant’s Moral Philosophy》作为主要哲学参考；本轮未发现与“自律/自我立法”基本论述明显冲突的表述。参考：[Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/kant-moral/)。
+- **第8期情绪标记**：文章引用 Lieberman 等发表于 *Psychological Science* 的2007年研究。研究报告在特定实验条件下，情绪标记相较其他编码任务降低了对负面情绪图像的杏仁核及部分边缘系统反应；文章已明确限定为特定实验任务，没有将实验结果扩大为所有日常表达的普遍因果规律。参考：[Association for Psychological Science 论文页](https://www.psychologicalscience.org/journals/psychological-science/j.1467-9280.2007.01916.x)。
+- **第9期**：正文对《民法典》第一千一百二十六条“继承权男女平等”的引用准确；文章也区分了法律规定与家庭实践，并提示研究样本和适用范围限制。参考：[国家市场监督管理总局公布的《民法典》文本](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html)。
+- **第10期**：格兰诺维特《The Strength of Weak Ties》发表于1973年 *American Journal of Sociology*，其摘要讨论弱关系与信息扩散、流动机会和群体连接；Putnam 对 bridging / bonding social capital 的区分也与文章概述一致。文章同时说明两者不等同于强关系/弱关系的一一对应，处理恰当。参考：[Stanford Sociology：The Strength of Weak Ties](https://sociology.stanford.edu/publications/strength-weak-ties)、[Simon & Schuster：Bowling Alone](https://www.simonandschuster.com/books/Bowling-Alone-Revised-and-Updated/Robert-D-Putnam/9781982130848)。
+
+### 本轮内容审查结论
+
+第1—10期本轮抽查到的主要作品资料、教材位置、烟草调查数字、法条和社会科学理论均有可追溯来源支持；未发现需要立即改写的明确事实错误。这里的“已核对”指本轮列明的具体主张，不代表对每篇文章全部论述完成逐句事实审查。图片授权问题仍按前述清单单独管理。
