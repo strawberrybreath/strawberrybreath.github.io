@@ -151,7 +151,7 @@ const articles = [
     "dateLabel": "2026年11月18日",
     "description": "从芒果TV综艺《后会友期》和陈奕迅《最佳损友》出发，重新思考友情、女性亲密关系，以及人生是否只有爱情与婚姻一种答案。",
     "image": "assets/covers/issue13.webp",
-    "imageAlt": "芒果TV综艺《后会友期》节目剧照",
+    "imageAlt": "《后会友期》节目主视觉",
     "theme": "issue13",
     "tags": [
       "女性主义",
@@ -169,7 +169,7 @@ const articles = [
     "dateLabel": "2026年11月11日",
     "description": "从恩格斯《英国工人阶级状况》出发，重新理解现代社会的劳动内卷，以及生产关系、劳动力市场与劳动者之间的竞争。",
     "image": "assets/covers/issue12.webp",
-    "imageAlt": "1892年曼彻斯特棉纺厂内部的历史照片，来源：Wikimedia Commons",
+    "imageAlt": "1892年曼彻斯特棉纺厂内部的历史照片",
     "theme": "issue12",
     "tags": [
       "社会观察"
@@ -204,7 +204,7 @@ const articles = [
     "dateLabel": "2026年10月28日",
     "description": "当亲情、友情、陪伴与归属感逐渐集中到伴侣身上，我们是不是正在让爱情替整个社会关系网络买单？",
     "image": "assets/covers/issue10.webp",
-    "imageAlt": "列车车厢内，一名乘客独自坐在窗边",
+    "imageAlt": "列车车厢内，一名乘客独自坐在窗边，摄影：Yusuf Çelik / Pexels",
     "theme": "issue10",
     "tags": [
       "亲密关系",
@@ -222,7 +222,7 @@ const articles = [
     "dateLabel": "2026年10月21日",
     "description": "从价值认同、家庭经济逻辑与代际创伤出发，思考重男轻女如何在家庭中延续，以及女性如何打破偏见的循环。",
     "image": "assets/covers/issue09.webp",
-    "imageAlt": "母亲与女儿坐在餐桌旁，女儿神情若有所思",
+    "imageAlt": "一名成年女性与一名年轻女孩在桌边共同活动，摄影：Vitaly Gariev / Pexels",
     "theme": "issue09",
     "tags": [
       "女性主义",
@@ -258,7 +258,7 @@ const articles = [
     "dateLabel": "2026年10月7日",
     "description": "从一句善意的夸奖、青春期的叛逆，到康德关于自律与自由的思想，重新思考我们为什么行动，以及如何拿回选择生活的主动权。",
     "image": "assets/covers/issue07.webp",
-    "imageAlt": "德国哲学家伊曼努尔·康德约1790年的肖像",
+    "imageAlt": "伊曼努尔·康德约1790年的肖像",
     "theme": "issue07",
     "tags": [
       "自我成长",
@@ -330,7 +330,7 @@ const articles = [
     "dateLabel": "2026年9月9日",
     "description": "重读高中语文课本里的《诗经·氓》，从两千多年前一位女子的爱情经历，重新理解亲密关系中的付出、失望与转身。",
     "image": "assets/covers/issue03.webp",
-    "imageAlt": "国家图书馆展出的宋刻本毛诗注疏古籍",
+    "imageAlt": "国家图书馆展出的宋刻本《毛诗注疏》古籍",
     "theme": "issue03",
     "tags": [
       "亲密关系",
@@ -348,7 +348,7 @@ const articles = [
     "dateLabel": "2026年9月2日",
     "description": "从欧洲猎巫运动与《醋汤姆》出发，重新理解女巫符号背后的女性历史，以及当代社会对女性的规训。",
     "image": "assets/covers/issue02.webp",
-    "imageAlt": "Monstrous Regiment 1976年《Vinegar Tom》原始演出黑白剧照",
+    "imageAlt": "Monstrous Regiment于1976年演出的《Vinegar Tom》黑白剧照",
     "theme": "issue02",
     "tags": [
       "女性主义",
@@ -366,7 +366,7 @@ const articles = [
     "dateLabel": "2026年8月26日",
     "description": "从《Enola Holmes》出发，聊聊女性主体性、自我选择，以及社会期待如何影响一个人的人生。",
     "image": "assets/covers/issue01.webp",
-    "imageAlt": "电影《Enola Holmes》第一部官方海报",
+    "imageAlt": "电影《Enola Holmes》系列第一部官方海报",
     "theme": "issue01",
     "tags": [
       "女性主义",
