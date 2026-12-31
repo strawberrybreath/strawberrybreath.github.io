@@ -131,3 +131,20 @@
 - 第9期封面实际为一名成年女性与一名年轻女孩在桌边共同活动的照片，正文图片署名为 Vitaly Gariev / Pexels；原 Open Graph 与 Twitter 图片替代文本误写成“母亲与女儿们坐在窗边”并署名 Alena Darmel。现已改为与当前图片及署名一致的描述，不推断画中人物的亲属关系。
 - 第10期封面实际为列车车厢内一名乘客独自坐在窗边，正文图片署名为 Yusuf Çelik / Pexels；原 Open Graph 与 Twitter 图片替代文本误写成城市天际线并署名 Uğurcan Özmen。现已改为与当前图片及署名一致的描述。
 - 本次仅修正社交分享图片的替代文本，不更换图片、不改变正文图像及文章内容。第9、10期 Pexels 图片仍需进一步定位单张原始页面，以便把平台许可记录落实到具体素材。
+
+
+## 2026-12-31 第1—5期内容与图片记录补充
+
+### 已完成的事实核对
+
+- **第1期**：Netflix 官方资料确认《Enola Holmes》改编自 Nancy Springer 的小说系列，第一部由 Harry Bradbeer 执导，Millie Bobby Brown 饰演 Enola 并参与制片；Netflix 官方资料也确认第三部于2026年7月1日上线。文章中涉及的作品背景与主创信息有官方来源支持。参考：[Netflix 2020年影片资料](https://about.netflix.com/en/news/netflix-acquires-legendary-entertainments-enola-holmes-starring-millie-bobby-brown)、[Netflix《Enola Holmes 3》资料](https://media.netflix.com/en/only-on-netflix/81605886)。
+- **第2期**：文章对欧洲猎巫时期、女性总体占多数但地区差异明显的表述得到历史研究支持。埃塞克斯大学期刊文章列出诺曼底、俄罗斯、爱沙尼亚、冰岛等地男性被指控者占多数的地区数据；爱丁堡大学“Witchcraft Prosecutions in Time and Place”数据库也呈现相同方向的地区差异。文章没有把猎巫简化成所有受害者均为女性。参考：[University of Essex Journal](https://publications.essex.ac.uk/esj/article/id/12/)、[University of Edinburgh数据库](https://witches.is.ed.ac.uk/)。
+- **第3期**：旧版人教版高中语文必修二第二单元第4课《诗经》两首包含《氓》《采薇》，与文章所写的旧版教材位置相符。文章已注明该说法特指旧版教材，不应泛化到所有现行版本。参考：[旧版人教版必修二目录](https://www.ht88.com/article/article_11296_1.html)。
+- **第4期**：中国疾控中心2024年成人烟草调查显示，15岁及以上人群现在吸烟率为23.2%，男性43.9%、女性1.8%；WHO《烟草控制框架公约》第11条实施指南支持健康警示占包装主要展示面50%或以上的政策建议；澳大利亚2012年实施素面包装的时间点有澳大利亚政府与WHO资料支持。参考：[中国疾控中心2024年成人烟草调查](https://www.chinacdc.cn/jksj/jksj04/202506/P020250616403576918910.pdf)、[WHO Article 11 Guidelines](https://production-cms.platform.who.int/docs/librariesprovider12/technical-documents/who-fctc-article-11.pdf)、[澳大利亚政府实施资料](https://www.health.gov.au/sites/default/files/introduction-of-tobacco-plain-packaging-in-australia.pdf)。
+- **第5期**：本轮核对了文章所引用的《红楼梦》文本与出版社版本资料链接，但未能仅凭页面现有信息确认所有现代插图的原始授权状态；不将文学作品文本的公有领域状态延伸推定为现代绘画、出版物封面也可自由转载。
+
+### 图片记录仍需补齐
+
+- **第1期**：除电影海报和剧照外，Nancy Springer、Harry Bradbeer、Millie Bobby Brown 三张人物肖像在页面中没有逐张标注原始图片来源及许可；目前审查记录未找到足以确认其开放授权的文件页。不得因人物资料链接存在，就推定肖像图片来源或许可已核实。
+- **第5期**：书籍封面及正文人物插图的图注目前主要写作品/人物名称，没有逐张列明图片原始页面、作者与许可。现有文章参考链接可以支持作品背景，但不能自动证明这些图片获得转载许可。
+- 以上项目暂列为**来源/授权待核**；本轮没有擅自删除或替换图片，以免在没有确认替代素材和视觉效果前改变文章表达。
