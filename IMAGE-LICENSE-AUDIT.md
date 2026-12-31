@@ -73,3 +73,47 @@
 - 第19期新闻摄影配图
 
 上述素材并非断言“不能使用”，而是尚未取得足以确认开放转载的授权证据。来源署名、评论用途和非商业性质都不能自动替代许可。
+
+
+## 2026-12-31 全站复核补充
+
+### 页面结构与目录一致性复核
+
+本轮直接读取 GitHub `main` 分支中的21篇文章详情页、`articles-data.js`、`index.html`、`articles.html` 和主题样式文件，复核结果如下：
+
+- 第1—21期均有一个正文 `<article>` 开始标签及对应结束标签。
+- 21篇详情页均保留一个 `data-related-reading` 相关文章容器。
+- 21篇详情页均未发现“上一篇 / 下一篇”导航文字，符合当前采用的两篇相关文章推荐规则。
+- 逐篇比对详情页与 `articles-data.js` 的标签，21篇全部一致；每篇为1—2个标签。
+- `assets/css/issues.css` 含 issue01—issue21 共21组独立主题变量；夜间模式统一覆盖为中性色。
+- 首页、文章列表和文章详情页当前引用的 `articles-data.js` 缓存版本一致：`20261230-image-audit2`。
+
+### 第18期数据复核
+
+本轮重新核对第18期图表中的主要数字，并确认需要区分“数据统计年份”和“资料发布日期”：
+
+- 1995年全球议会女性席位比例为11.3%；2026年为27.5%。IPU的比较数据以1995年7月1日和2026年1月1日为统计时点，口径为所有议会院（all houses combined）。来源：[IPU 2026全球及地区议会女性比例数据](https://www.ipu.org/file/23136/download#page=2)。
+- 2026年女性内阁部长占22.4%，女性议会议长占19.9%；相关资料按2026年1月1日时点统计。来源：[IPU 2026年3月新闻稿](https://www.ipu.org/news/press-releases/2026-03/only-1-in-7-countries-led-woman-global-political-power-remains-dominated-men)。
+- 全球女性科研人员占31.4%，对应的是**2023年数据**，不是2026年当年测量值；2026年是资料发布年份。来源：[UNESCO UIS，2026年10月2日](https://www.uis.unesco.org/en/news/measuring-gender-equality-science-why-better-data-matter)。
+- 王虹获得2026年菲尔兹奖，成为该奖历史上的第三位女性得主；IMU官方名单列出2026年四位获奖者。来源：[IMU 2026 Fields Medals](https://www.mathunion.org/imu-awards/fields-medal/fields-medals-2026)、[Simons Foundation 2026年7月23日报道](https://www.simonsfoundation.org/news/2026-fields-medals-awarded-to-four-of-worlds-top-mathematicians/)。
+- 1995年与2026年的议会比例比较、内阁部长与议会议长比例，必须保留各自的统计时点和口径，不应合并为同一年度或同一职位指标。
+
+### 仍未获得开放授权证明的图片
+
+本轮没有把“能访问图片”或“已写明来源”误判为“已获得转载许可”。以下文章仍保留需进一步评估的素材，状态不变：
+
+- 第1期电影海报及剧照；
+- 第2期《Vinegar Tom》档案剧照；
+- 第3期国家图书馆宋刻本数字图像；
+- 第4期机构控烟宣传图片；
+- 第5期现代出版物封面及刘旦宅插图；
+- 第6期、第20期唱片封面；
+- 第13期节目主视觉；
+- 第15期纪录片剧照；
+- 第19期新闻摄影配图。
+
+这些图片的使用风险不能仅凭个人网站属性、非商业性质或署名而自动消除。后续如需将图片全部调整为明确开放授权，应逐张替换为 CC0、CC BY、CC BY-SA 或其他适用许可素材，并保留原始文件页及署名信息。
+
+### 验收边界
+
+本轮确认的是仓库源码、目录数据和 GitHub Actions 构建状态；尚未取得电脑、平板、手机真实浏览器的页面截图。因此不将源码检查等同于三端视觉验收，也不声称已经完成真实设备测试。
