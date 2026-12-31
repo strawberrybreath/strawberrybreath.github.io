@@ -1,0 +1,46 @@
+name: Rebuild self-hosted font subsets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/*.html"
+      - "**/*.js"
+      - "tools/subset-fonts.py"
+      - ".github/workflows/rebuild-font-subsets.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild-fonts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out site source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install free font tooling
+        run: python -m pip install fonttools brotli requests beautifulsoup4 lxml
+
+      - name: Rebuild LXGW WenKai and heading font subsets
+        run: python tools/subset-fonts.py
+
+      - name: Commit updated font subsets
+        run: |
+          if git diff --quiet -- assets/fonts; then
+            echo "Font subsets already include every current character."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/fonts
+          git commit -m "Rebuild self-hosted font subsets for current site text"
+          git push
